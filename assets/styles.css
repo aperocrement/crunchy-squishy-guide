@@ -81,6 +81,8 @@ a:hover { text-decoration: underline; }
 .toy-card .toy-stage { min-height: 280px; }
 .toy-stage-3d { width: 100%; height: 300px; }
 .toy-iframe { width: 100%; height: 300px; border: 0; border-radius: 14px; }
+.squishy-wrap { margin: 0 0 24px; }
+.squishy-layout { display: block; padding: 18px 0 40px; }
 .toy {
   width: 210px; height: 210px; transform-origin: center bottom;
   transition: transform .18s cubic-bezier(.34, 1.56, .64, 1);

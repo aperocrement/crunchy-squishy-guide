@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/squishy-demo.css">
 </head>
 <body>
 <header class="site-header">
@@ -36,9 +37,99 @@
   </section>
 
   <section class="container">
-    <div class="toy-card">
-      <iframe class="toy-iframe" src="/toy.html" title="Crunchy squishy toy"></iframe>
-    </div>
+    <div class="squishy-wrap"><div class="squishy-lab">
+<div class="lab-layout">
+        <!-- ============ STAGE ============ -->
+        <section class="stage-card" aria-label="3D 捏捏演示区">
+          <div class="stage" id="stage">
+            <div class="stage-fallback" id="stageFallback">
+              <div class="big">🥟</div>
+              <p><b>3D 玩具没能加载出来。</b><br />多半是当前浏览器不支持 WebGL，或者网络太慢、脚本还没下完。刷新一次，或换 Safari / Chrome 打开就能捏了。</p>
+            </div>
+            <div class="stage-stats">
+              <div class="stat">捏了 <span id="statCount">0</span> 次</div>
+              <div class="stat">最深凹陷 <span id="statDepth">0%</span></div>
+            </div>
+            <div class="mode-badge" id="modeBadge">空气感模式</div>
+            <div class="stage-hint" id="stageHint">👆 按住压 · 拖动揉 · 双指拉长</div>
+          </div>
+          <div class="stage-foot">
+            
+            <div class="foot-actions">
+              <button class="btn" id="btnSoundTest" type="button">🔊 开声音 / 试听</button>
+              <button class="btn ghost" id="btnAuto" type="button">替我捏一下</button>
+              <button class="btn" id="btnReset" type="button">恢复原形</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ PANEL ============ -->
+        <aside class="panel">
+          <div class="lab-card">
+            <h2>选个玩具</h2>
+            
+            <div class="toy-grid" role="group" aria-label="选择玩具">
+              <button class="toy-btn" type="button" data-toy="dumpling" aria-pressed="true">
+                <span class="emoji">🥟</span><span class="name">饺子团</span>
+              </button>
+              <button class="toy-btn" type="button" data-toy="soap" aria-pressed="false">
+                <span class="emoji">🧼</span><span class="name">香皂块</span>
+              </button>
+              <button class="toy-btn" type="button" data-toy="salmon" aria-pressed="false">
+                <span class="emoji">🍣</span><span class="name">三文鱼片</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lab-card">
+            <h2>手感模式</h2>
+            
+            <div class="seg" role="group" aria-label="手感模式">
+              <button type="button" id="modeAir" aria-pressed="true">空气感<small>大范围 · 慢回弹</small></button>
+              <button type="button" id="modeCrisp" aria-pressed="false">脆皮<small>整片开裂 · 软芯渗出</small></button>
+            </div>
+          </div>
+
+          <div class="lab-card">
+            <h2>手感调校</h2>
+            
+
+            <div class="slider-row">
+              <div class="slider-head"><label for="rngFirm">硬度（弹簧刚度）</label><output id="outFirm">60</output></div>
+              
+              <input type="range" id="rngFirm" min="0" max="100" value="60" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head"><label for="rngPersist">凹痕保留</label><output id="outPersist">70</output></div>
+              
+              <input type="range" id="rngPersist" min="0" max="100" value="70" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head"><label for="rngGloss">油润高光</label><output id="outGloss">65</output></div>
+              
+              <input type="range" id="rngGloss" min="0" max="100" value="65" />
+            </div>
+
+            <div class="toggle-row">
+              <span>ASMR 音效（按实测频谱重配 · 闷响 / 脆裂 / 回弹）</span>
+              <button class="switch" id="swSound" type="button" role="switch" aria-checked="true" aria-label="音效开关"></button>
+            </div>
+            <p class="audio-status" id="audioStatus">声音未开启 · 点画面或按试听开启</p>
+            <div class="slider-row">
+              <div class="slider-head"><label for="rngVol">音量</label><output id="outVol">90</output></div>
+              <input type="range" id="rngVol" min="0" max="100" value="90" />
+            </div>
+            <button class="btn ghost" id="btnTestSound" type="button" style="width:100%">🔊 试听：轻触 + 挤压 + 脆裂 + 回弹</button>
+            
+          </div>
+        </aside>
+      </div>
+
+      <!-- ============ 本版对照（诊断 → 修复） ============ -->
+      
+</div></div>
   </section>
 
   <section class="container section">
@@ -119,6 +210,8 @@
 
 <script src="/assets/audio.js" defer></script>
 <script src="/assets/toy.js" defer></script>
+<script src="/assets/three.min.js" defer></script>
+<script src="/assets/squishy-demo.js" defer></script>
 <script src="/assets/main.js" defer></script>
 </body>
 </html>
