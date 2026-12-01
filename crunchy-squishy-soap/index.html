@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Crunchy Soap Squishy — Crunchy Squishy Buyer's Guide</title>
-<meta name="description" content="What is a crunchy soap squishy? The loudest crunchy squishy, how it feels, where to buy a real one from Walmart, Target and Etsy, and safety notes.">
+<title>Crunchy Soap Squishy — The Loud One, and Where to Buy It</title>
+<meta name="description" content="A crunchy soap squishy is a flat bar of squishy soap with a crunchy core, loud enough for a whole-hand squeeze. How it feels today, and three places to buy one.">
 <meta name="robots" content="index,follow">
-<meta property="og:title" content="Crunchy Soap Squishy — Crunchy Squishy Buyer's Guide">
-<meta property="og:description" content="The loudest crunchy squishy, and where to buy a real crunchy soap squishy.">
+<link rel="canonical" href="https://crunchysquishyguide.com/crunchy-squishy-soap/">
+<meta property="og:title" content="Crunchy Soap Squishy — The Loud One">
+<meta property="og:description" content="How a crunchy soap squishy feels, and where to buy a real one.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/styles.css">
-<link rel="stylesheet" href="/assets/squishy-demo.css">
+<link rel="stylesheet" href="/assets/styles.css?v=9">
 </head>
 <body>
 <header class="site-header">
@@ -21,9 +21,9 @@
     <div class="brand">Crunchy<span class="dot"> Squishy</span></div>
     <p class="tagline">Squeeze it. Hear the crunch. Find yours.</p>
     <nav class="nav" aria-label="Main">
+      <a href="/">Home</a>
       <a href="/crunchy-squishy-dumpling/">Dumpling</a>
       <a href="/crunchy-squishy-soap/" class="active" aria-current="page">Soap</a>
-      <a href="/">Home</a>
       <a href="/crunchy-squishy-butter/" class="soon">Butter</a>
       <a href="/crunchy-squishy-cheese/" class="soon">Cheese</a>
     </nav>
@@ -33,144 +33,66 @@
 <main class="container">
   <section class="hero">
     <h1>Crunchy Soap Squishy</h1>
-    <p class="tagline">The loudest crunch. Full-hand squeeze.</p>
+    <p class="tagline">The loudest one in the box.</p>
   </section>
 
-  <div class="squishy-layout">
-    <div class="squishy-wrap"><div class="squishy-lab">
-<div class="lab-layout">
-        <!-- ============ STAGE ============ -->
-        <section class="stage-card" aria-label="3D squishy demo">
-          <div class="stage" id="stage">
-            <div class="stage-fallback" id="stageFallback">
-              <div class="big">🥟</div>
-              <p><b>3D toy failed to load.</b><br />Your browser may not support WebGL, or the network is slow. Refresh, or try Safari / Chrome.</p>
-            </div>
-            <div class="stage-stats">
-              <div class="stat">Squeezed <span id="statCount">0</span>×</div>
-              <div class="stat">Max dent <span id="statDepth">0%</span></div>
-            </div>
-            <div class="mode-badge" id="modeBadge">Air mode</div>
-            <div class="stage-hint" id="stageHint">👆 Hold to squeeze · drag to knead · pinch to stretch</div>
-          </div>
-          <div class="stage-foot">
-            
-            <div class="foot-actions">
-              <button class="btn" id="btnSoundTest" type="button">🔊 Sound / test</button>
-              <button class="btn ghost" id="btnAuto" type="button">Squeeze for me</button>
-              <button class="btn" id="btnReset" type="button">Reset</button>
-            </div>
-          </div>
-        </section>
-
-        <!-- ============ PANEL ============ -->
-        <aside class="panel">
-          <div class="lab-card">
-            <h2>Pick a toy</h2>
-            
-            <div class="toy-grid" role="group" aria-label="Pick a toy">
-              <button class="toy-btn" type="button" data-toy="dumpling" aria-pressed="true">
-                <span class="emoji">🥟</span><span class="name">Dumpling</span>
-              </button>
-              <button class="toy-btn" type="button" data-toy="soap" aria-pressed="false">
-                <span class="emoji">🧼</span><span class="name">Soap</span>
-              </button>
-              <button class="toy-btn" type="button" data-toy="salmon" aria-pressed="false">
-                <span class="emoji">🍣</span><span class="name">Salmon</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="lab-card">
-            <h2>Feel</h2>
-            
-            <div class="seg" role="group" aria-label="Feel mode">
-              <button type="button" id="modeAir" aria-pressed="true">Air<small>Soft · slow rebound</small></button>
-              <button type="button" id="modeCrisp" aria-pressed="false">Crisp<small>Shell cracks · core oozes</small></button>
-            </div>
-          </div>
-
-          <div class="lab-card">
-            <h2>Feel tuning</h2>
-            
-
-            <div class="slider-row">
-              <div class="slider-head"><label for="rngFirm">Firmness</label><output id="outFirm">60</output></div>
-              
-              <input type="range" id="rngFirm" min="0" max="100" value="60" />
-            </div>
-
-            <div class="slider-row">
-              <div class="slider-head"><label for="rngPersist">Dent retention</label><output id="outPersist">70</output></div>
-              
-              <input type="range" id="rngPersist" min="0" max="100" value="70" />
-            </div>
-
-            <div class="slider-row">
-              <div class="slider-head"><label for="rngGloss">Gloss</label><output id="outGloss">65</output></div>
-              
-              <input type="range" id="rngGloss" min="0" max="100" value="65" />
-            </div>
-
-            <div class="toggle-row">
-              <span>ASMR sound (thump / crack / rebound)</span>
-              <button class="switch" id="swSound" type="button" role="switch" aria-checked="true" aria-label="Sound switch"></button>
-            </div>
-            <p class="audio-status" id="audioStatus">Sound off · tap the toy or press Test</p>
-            <div class="slider-row">
-              <div class="slider-head"><label for="rngVol">Volume</label><output id="outVol">90</output></div>
-              <input type="range" id="rngVol" min="0" max="100" value="90" />
-            </div>
-            <button class="btn ghost" id="btnTestSound" type="button" style="width:100%">🔊 Test: tap + squeeze + crack + rebound</button>
-            
-          </div>
-        </aside>
+  <section class="layout">
+    <div class="toy-col">
+      <div class="stage" data-squishy="soap" data-count="#statCount" data-depth="#statDepth" aria-label="Interactive crunchy soap squishy">
+        <div class="stage-stats">
+          <div class="stat">Squeezes <span id="statCount">0</span></div>
+          <div class="stat">Dent <span id="statDepth">0%</span></div>
+        </div>
+        <div class="stage-hint">Grab the whole bar and squeeze</div>
       </div>
-
-      
-      
-</div></div>
+      <div class="stage-foot">
+        <button class="btn ghost" type="button" data-reset>Reset the toy</button>
+      </div>
+      <p class="headphone-hint" data-sound-hint>🎧 The soap is the loudest of the three. Headphones recommended.</p>
+    </div>
 
     <div>
       <section class="section">
-        <h2><span class="kicker">What is it?</span>A bar of soap that crunches</h2>
-        <p>A crunchy soap squishy looks like a bar of soap but is a squishy filled with beads. It's the loudest kind of crunchy squishy — the whole bar crackles when you squeeze it.</p>
+        <h2><span class="kicker">What is it?</span>A crunchy soap squishy</h2>
+        <p>A crunchy soap squishy looks like a bar of soap: a flat, palm-sized slab, usually pink or blue, with a crunchy layer inside. Squeeze it in one hand and the layer crackles against itself.</p>
+        <p>It is a toy shaped like soap. Do not wash with it.</p>
       </section>
 
       <section class="section">
-        <h2><span class="kicker">What it feels like</span>Loud, reusable crunch</h2>
-        <p>You squeeze the whole bar in one hand and the beads crackle hard, then it springs back. It's reusable — it crunches every time, unlike a wax shell that cracks once and is done.</p>
+        <h2><span class="kicker">What it feels like</span>Firmer, louder, made for a whole hand</h2>
+        <p>The bar is flatter and firmer than a dumpling, so a full-hand squeeze flattens the whole slab and sends the crunch across your palm instead of one thumb. It is the loudest of the crunchy squishies — expect a sharp, dry crackle, not a wet squish.</p>
+        <p>Let go and the bar returns quickly and cleanly, with a little give left in the middle. The crunch repeats for as long as the toy lasts.</p>
       </section>
 
       <section class="section">
-        <h2><span class="kicker">Where to buy</span>Real crunchy soap squishies</h2>
+        <h2><span class="kicker">Where to buy</span>Soap squishies in stock</h2>
         <div class="buy-list">
-          <a class="buy-item" href="https://www.walmart.com/ip/Squeeze-Crunchy-Soap-Squishy-Toys-Fun-Realistic-Stress-Ball-Fidget-Sensory-Gag-Gift-Party-Favours-Age3-Blue/20646654987?classType=VARIANT&athbdg=L1400" target="_blank" rel="noopener nofollow sponsored">
-            <span class="info"><span class="m">Walmart</span><span class="n">Squeeze Crunchy Soap Squishy Toys (blue bar)</span></span>
+          <a class="buy-item" href="https://www.walmart.com/ip/Squeeze-Crunchy-Soap-Squishy-Toys-Fun-Realistic-Stress-Ball-Fidget-Sensory-Gag-Gift-Party-Favours-Age3-Blue/20646654987?classType=VARIANT&athbdg=L1400" target="_blank" rel="noopener nofollow">
+            <span class="info"><span class="m">Walmart</span><span class="n">Squeeze Crunchy Soap Squishy Toy, blue bar</span></span>
             <span class="p">$5.00</span><span class="go">View ↗</span>
           </a>
-          <a class="buy-item" href="https://www.target.com/p/link-crunchy-soap-squishy-toys-squeeze-fidget-toys-for-stress-anxiety-relief/-/A-1015657863" target="_blank" rel="noopener nofollow sponsored">
-            <span class="info"><span class="m">Target</span><span class="n">Crunchy Soap Squishy Toys</span></span>
+          <a class="buy-item" href="https://www.target.com/p/link-crunchy-soap-squishy-toys-squeeze-fidget-toys-for-stress-anxiety-relief/-/A-1015657863" target="_blank" rel="noopener nofollow">
+            <span class="info"><span class="m">Target</span><span class="n">Crunchy Soap Squishy Toys, squeeze fidget</span></span>
             <span class="p">$14.99</span><span class="go">View ↗</span>
           </a>
-          <a class="buy-item" href="https://www.etsy.com/listing/4614962708/building-block-soap-squishy-toy-soft" target="_blank" rel="noopener nofollow sponsored">
-            <span class="info"><span class="m">Etsy</span><span class="n">Crunchy Soap Squishy — Building Block Soap Bar Fidget Toy</span></span>
+          <a class="buy-item" href="https://www.etsy.com/listing/4614962708/building-block-soap-squishy-toy-soft" target="_blank" rel="noopener nofollow">
+            <span class="info"><span class="m">Etsy</span><span class="n">Building Block Soap Squishy Toy</span></span>
             <span class="p">$8.77</span><span class="go">View ↗</span>
           </a>
         </div>
-        <p class="price-note">Prices as listed Dec 1, 2026 — check the store for the current price.</p>
+        <p class="price-note">Prices as listed Dec 1, 2026 — the blue Walmart bar was $7.99 and is listed at $5.00 right now. Check the store for the current price.</p>
       </section>
 
       <section class="section">
         <div class="safety">
           <h3>Is it safe?</h3>
-          <p>This is a toy, not food. Follow the age guidance on each product page. Toys with small beads contain small parts — keep them away from young children.</p>
+          <p>This is a toy, not soap and not food. Follow the age guidance on each product page. Toys filled with small beads contain small parts — keep them away from young children.</p>
         </div>
       </section>
 
-      <p>More styles: <a href="/crunchy-squishy-dumpling/">squishy dumpling</a> &middot; back to <a href="/">all crunchy squishies</a>.</p>
+      <p>More styles: <a href="/crunchy-squishy-dumpling/">crunchy squishy dumpling</a> &middot; back to <a href="/">all crunchy squishies</a>.</p>
     </div>
-  </div>
+  </section>
 </main>
 
 <footer class="site-footer">
@@ -179,23 +101,20 @@
       <a href="/">Home</a>
       <a href="/crunchy-squishy-dumpling/">Dumpling</a>
       <a href="/crunchy-squishy-soap/">Soap</a>
-      <a href="/crunchy-squishy-butter/">Butter</a>
-      <a href="/crunchy-squishy-cheese/">Cheese</a>
     </nav>
     <p>Prices as listed Dec 1, 2026 — check the store for the current price.</p>
   </div>
 </footer>
 
 <div class="sound-bar" role="group" aria-label="Sound controls">
-  <button class="sound-toggle" data-sound-toggle aria-pressed="true">🔊</button>
+  <button class="sound-toggle" type="button" data-sound-toggle aria-pressed="true" aria-label="Sound on or off">🔊</button>
   <span class="sound-label">Sound</span>
-  <input class="volume" type="range" data-volume min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
+  <input class="volume" type="range" data-volume min="0" max="1" step="0.01" value="0.85" aria-label="Volume">
 </div>
 
-<script src="/assets/audio.js" defer></script>
-<script src="/assets/toy.js" defer></script>
-<script src="/assets/three.min.js" defer></script>
-<script src="/assets/squishy-demo.js" defer></script>
-<script src="/assets/main.js" defer></script>
+<script src="/assets/three.min.js"></script>
+<script src="/assets/softbody.js?v=9"></script>
+<script src="/assets/toy-audio.js?v=9"></script>
+<script src="/assets/toy.js?v=9"></script>
 </body>
 </html>

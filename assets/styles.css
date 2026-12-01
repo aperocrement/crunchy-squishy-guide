@@ -254,7 +254,7 @@ a.card:hover { text-decoration: none; border-color: var(--accent); }
   position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 62vh;
   border-radius: 20px; overflow: hidden; cursor: grab;
   background:
-    radial-gradient(120% 90% at 50% 18%, #fffaf0 0%, #f6ecdb 52%, #efdfc7 100%);
+    radial-gradient(120% 90% at 50% 18%, #fffdf8 0%, #f7eedd 52%, #f0e1c9 100%);
   touch-action: none; user-select: none; -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
@@ -317,3 +317,13 @@ a.card:hover { text-decoration: none; border-color: var(--accent); }
 .headphone-hint.gone { display: none; }
 
 .panel-only { display: flex; flex-direction: column; gap: 14px; }
+
+@media (max-width: 480px) {
+  .hero h1 { font-size: 31px; }
+  .stage { max-height: 56vh; }
+}
+
+.hero h1 { overflow-wrap: break-word; }
+@media (max-width: 560px) {
+  .hero h1 { font-size: clamp(24px, 7.4vw, 34px); line-height: 1.18; letter-spacing: -0.5px; }
+}
