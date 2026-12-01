@@ -26,15 +26,12 @@
     dumpling: polarShape(function (x, y, z, r) {
       var phi = Math.atan2(z, x);
       var up = Math.max(y, 0);
-      // seven pleats pinched at the top of the bun, tucked ends, flat pan bottom
-      var ridge = 0.5 + 0.5 * Math.cos(7 * phi);
-      var amp = 0.30 * Math.pow(up, 1.6);
-      var rad = 1 + amp * ridge;
-      var wide = 1 + 0.15 * Math.pow(1 - y, 2);
-      var taper = 1 - 0.12 * Math.pow(Math.abs(x), 4);
-      var px = x * r * rad * wide * 1.30 * taper;
-      var pz = z * r * rad * wide * 0.94;
-      var py = y * r * (y < 0 ? 0.50 : 1.02) + 0.07 * Math.pow(up, 2.2) * ridge;
+      // pleats gather at the top of the bun; the base is pressed flat on the shelf
+      var pleats = 1 + 0.16 * Math.pow(up, 1.3) * (0.5 + 0.5 * Math.cos(7 * phi)) + 0.03 * Math.cos(3 * phi);
+      var wide = 1 + 0.10 * (1 - y) * (1 - y);
+      var px = x * r * pleats * wide;
+      var pz = z * r * pleats * wide;
+      var py = y * r * (y < 0 ? 0.52 : 1.06);
       var pinch = 0.94 + 0.06 * Math.abs(Math.cos(phi));
       return [px * pinch, py, pz];
     }),
@@ -136,9 +133,6 @@
     this.presses = 0;
     this.t = 0;
     this.memory = 0.564;         // seconds for the visible dent to fall to 10%
-    this.memT = 99;
-    this.topIdx = -1;
-    this.bodyR = 1;
     this.state = 'live';
     this._visible = true;
 
@@ -173,9 +167,8 @@
 
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(32, w / h, 0.1, 20);
-    var dist = w / h < 0.85 ? 5.5 : 4.9;
-    this.camera.position.set(0, 0.34, dist);
-    this.camera.lookAt(0, -0.18, 0);
+    this.camera.position.set(0, 0.62, 4.65);
+    this.camera.lookAt(0, -0.16, 0);
 
     this.scene.environment = envTexture();
     if ('environmentIntensity' in this.scene) this.scene.environmentIntensity = 0.85;
@@ -188,8 +181,8 @@
     fill.position.set(0, 1.6, 2.6); this.scene.add(fill);
 
     var shadow = new THREE.Mesh(
-      new THREE.PlaneGeometry(1.45, 1.45),
-      new THREE.MeshBasicMaterial({ map: softShadowTexture(), transparent: true, depthWrite: false, opacity: 0.75 })
+      new THREE.PlaneGeometry(3.2, 3.2),
+      new THREE.MeshBasicMaterial({ map: softShadowTexture(), transparent: true, depthWrite: false })
     );
     shadow.rotation.x = -Math.PI / 2;
     shadow.position.y = -1.02;
@@ -212,32 +205,24 @@
     var bb = this.skinGeo.boundingBox;
     var size = new THREE.Vector3();
     bb.getSize(size);
-    var s = 1.86 / Math.max(size.x, size.y, size.z);
+    var s = 2.05 / Math.max(size.x, size.y, size.z);
     this.group.scale.setScalar(s);
-    this.group.position.y = -0.99 - bb.min.y * s;
-    var hiY = -1e9, hiI = -1;
-    for (var vi = 0; vi < this.skinBase.length / 3; vi++) {
-      if (this.skinBase[3 * vi + 1] > hiY) { hiY = this.skinBase[3 * vi + 1]; hiI = vi; }
-    }
-    this.topIdx = hiI;
-    this.bodyR = Math.max(0.001, hiY - bb.min.y);
-    this.topBaseY = hiY;
-    if (location.search.indexOf('debug') >= 0) console.log('FIT', this.kind, 'minY', bb.min.y.toFixed(3), 'size', size.x.toFixed(2), size.y.toFixed(2), 's', s.toFixed(3), 'posY', this.group.position.y.toFixed(3));
+    this.group.position.y = -1.0 - bb.min.y * s + 0.02;
   };
 
   Stage.prototype._steamer = function () {
     var g = new THREE.Group();
-    var mat = new THREE.MeshPhysicalMaterial({ color: 0xd8b98c, roughness: 0.78, metalness: 0.02, clearcoat: 0.3 });
-    var ring = new THREE.Mesh(new THREE.TorusGeometry(1.08, 0.085, 18, 72), mat);
-    ring.rotation.x = Math.PI / 2;
-    ring.position.y = -1.04;
-    g.add(ring);
+    var mat = new THREE.MeshPhysicalMaterial({ color: 0xdcbe93, roughness: 0.74, metalness: 0.02, clearcoat: 0.35 });
+    var floor = new THREE.Mesh(new THREE.CylinderGeometry(1.42, 1.48, 0.14, 64), mat);
+    floor.position.y = -1.10; g.add(floor);
+    var ring = new THREE.Mesh(new THREE.TorusGeometry(1.44, 0.10, 16, 64), mat);
+    ring.rotation.x = Math.PI / 2; ring.position.y = -0.99; g.add(ring);
     return g;
   };
 
   Stage.prototype._tile = function () {
-    var mat = new THREE.MeshPhysicalMaterial({ color: 0xf7f0e6, roughness: 0.62, clearcoat: 0.25 });
-    var m = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.14, 0.1, 64), mat);
+    var mat = new THREE.MeshPhysicalMaterial({ color: 0xf2ece4, roughness: 0.42, clearcoat: 0.4 });
+    var m = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.54, 0.1, 48), mat);
     m.position.y = -1.08;
     return m;
   };
@@ -278,10 +263,7 @@
       off[3 * i] = p[0] - cx; off[3 * i + 1] = p[1] - cy; off[3 * i + 2] = p[2] - cz;
     }
 
-    var arr0 = geo.attributes.position.array;
-    for (var q = 0; q < base.length; q++) arr0[q] = base[q];
     geo.computeVertexNormals();
-    geo.computeBoundingBox();
     this.skinBase = base; this.skinOff = off; this.skinIds = ids; this.skinW = wts; this.skinMem = mem;
 
     var mat = new THREE.MeshPhysicalMaterial({
@@ -320,7 +302,7 @@
       color: 0xf7e6c9, roughness: 0.66, clearcoat: 0.35, sheen: 0.5, sheenColor: 0xfff0d0
     });
     this.coreMesh = new THREE.Mesh(geo.clone(), this.coreMat);
-    this.coreMesh.scale.set(1.02, 0.86, 1.02);
+    this.coreMesh.scale.setScalar(0.94);
     this.coreMesh.visible = false;
     this.group.add(this.coreMesh);
 
@@ -346,42 +328,26 @@
   };
 
   Stage.prototype._spawnFragments = function () {
-    var pieces = 5;
-    var R = (this.bodyR || 1) * 0.40;
-    var mat = this.shellMat.clone();
-    mat.roughness = Math.min(1, mat.roughness + 0.15);
-    var inner = new THREE.MeshPhysicalMaterial({ color: 0xe6cfae, roughness: 0.95, clearcoat: 0.05 });
-
+    var pieces = 7;
     for (var i = 0; i < pieces; i++) {
-      var ang = TAU * i / pieces + Math.random() * 0.25;
-      var lift = 0.25 + Math.random() * 0.35;         // height on the body, 0 = base
-      var rr = R * (0.85 + Math.random() * 0.3);
-
-      // one chunky shard: flat-ish, thick, irregular edges
-      var g = new THREE.IcosahedronGeometry(rr * 0.78, 1);
+      var phiStart = TAU * i / pieces + 0.12;
+      var phiLen = TAU / pieces * (0.75 + Math.random() * 0.45);
+      var thStart = 0.10 + Math.random() * 0.25;
+      var thLen = Math.min(1.05 + Math.random() * 0.55, Math.PI - thStart - 0.06);
+      var g = new THREE.SphereGeometry(1, 12, 10, phiStart, phiLen, thStart, thLen);
       var pos = g.attributes.position, v = new THREE.Vector3();
       for (var j = 0; j < pos.count; j++) {
-        v.fromBufferAttribute(pos, j);
-        var k = 1 + (Math.random() - 0.5) * 0.28;
-        pos.setXYZ(j, v.x * k, v.y * 0.30 * (1 + (Math.random() - 0.5) * 0.5), v.z * k);
+        v.fromBufferAttribute(pos, j).normalize();
+        var p = this.shape.point([v.x, v.y, v.z], 1.03);
+        var jitter = 1 + (Math.random() - 0.5) * 0.012;
+        pos.setXYZ(j, p[0] * jitter, p[1] * jitter, p[2] * jitter);
       }
       g.computeVertexNormals();
-
-      var m = new THREE.Mesh(g, mat);
-      var core = new THREE.Mesh(g, inner);
-      core.scale.setScalar(0.96);
-      m.add(core);
-
-      m.position.set(
-        Math.cos(ang) * R * 2.05,
-        -0.72 + lift * 0.9,
-        Math.sin(ang) * R * 2.05
-      );
-      m.rotation.set((Math.random() - 0.5) * 0.7, ang, (Math.random() - 0.5) * 0.7);
-
-      m.userData.vel = new THREE.Vector3(Math.cos(ang), 0.1, Math.sin(ang))
-        .multiplyScalar(0.35 + Math.random() * 0.45);
-      m.userData.spin = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(2.2);
+      var m = new THREE.Mesh(g, this.shellMat.clone());
+      m.material.side = THREE.DoubleSide;
+      m.userData.vel = new THREE.Vector3(Math.cos(TAU * i / pieces), 0.15, Math.sin(TAU * i / pieces))
+        .multiplyScalar(0.5 + Math.random() * 0.5);
+      m.userData.spin = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(3);
       m.userData.landed = false;
       this.group.add(m);
       this.fragments.push(m);
@@ -419,10 +385,10 @@
       if (self.countEl) self.countEl.textContent = String(self.presses);
       var f = self.body.finger;
       f.active = true;
-      f.r = 0.30;
+      f.r = 0.42;
       f.x = self.fingerX;
       f.z = self.fingerZ;
-      f.y = self.topBaseY + 0.32;
+      f.y = 1.4;
       kit().press(0.8);
       self.lastCrack = performance.now();
       el.classList.add('pressing');
@@ -462,32 +428,6 @@
     if (this.freshBtn) {
       this.freshBtn.addEventListener('click', function () { self._fresh(); });
     }
-    if (location.search.indexOf('sim') >= 0) {
-      setTimeout(function () {
-        self.pressing = true;
-        self.pressStart = performance.now();
-        self.pressDepth = 0;
-        var f = self.body.finger;
-        f.active = true; f.r = 0.30; f.x = 0; f.z = 0; f.y = self.topBaseY + 0.32;
-        self.presses = 1;
-        if (self.countEl) self.countEl.textContent = '1';
-        for (var i = 0; i < 150; i++) self._update(1 / 60);
-        self._visible = true;
-        if (self.def.kind === 'wax' && location.search.indexOf('crack') >= 0) {
-          self.body.finger.active = false;
-          self.pressing = false;
-          self._crack();
-          for (var j = 0; j < 90; j++) self._update(1 / 60);
-        }
-        self.renderer.render(self.scene, self.camera);
-      }, 400);
-    }
-    if (location.search.indexOf('autopress') >= 0) {
-      setTimeout(function () {
-        var r = self.renderer.domElement.getBoundingClientRect();
-        self.el.dispatchEvent(new PointerEvent('pointerdown', { clientX: r.left + r.width * 0.5, clientY: r.top + r.height * 0.42, bubbles: true }));
-      }, 500);
-    }
     el.addEventListener('squishy:reset', function () { self._fresh(); });
   };
 
@@ -498,14 +438,6 @@
     if (navigator.vibrate) { try { navigator.vibrate(1); } catch (e) { } }
     this.shell.visible = false;
     this.coreMesh.visible = true;
-    if (!this.crackedLabel) {
-      var lab = document.createElement('span');
-      lab.className = 'cracked-label';
-      lab.textContent = 'Cracked';
-      this.el.appendChild(lab);
-      this.crackedLabel = lab;
-    }
-    this.crackedLabel.style.opacity = '1';
     this.cracks.visible = false;
     this._spawnFragments();
     this.el.classList.add('cracked');
@@ -531,14 +463,6 @@
   };
 
   /* --------------------------------------------------------------- frame */
-  Stage.prototype._resize = function () {
-    var w = this.el.clientWidth, h = this.el.clientHeight;
-    if (!w || !h) return;
-    this.renderer.setSize(w, h, false);
-    this.camera.aspect = w / h;
-    this.camera.updateProjectionMatrix();
-  };
-
   Stage.prototype._loop = function () {
     var self = this;
     var last = performance.now();
@@ -547,10 +471,6 @@
       var dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       if (!self._visible) return;
-      if (self.el.clientWidth !== self._lastW || self.el.clientHeight !== self._lastH) {
-        self._lastW = self.el.clientWidth; self._lastH = self.el.clientHeight;
-        self._resize();
-      }
       self._update(dt);
       self.renderer.render(self.scene, self.camera);
     }
@@ -561,9 +481,8 @@
     var body = this.body, f = body.finger;
 
     if (this.pressing) {
-      var maxDepth = 0.72 * this.bodyR;
-      this.pressDepth = Math.min(maxDepth, (this.pressDepth || 0) + dt * maxDepth * 0.75);
-      f.y = this.topBaseY + f.r + 0.02 - this.pressDepth;
+      this.pressDepth = Math.min(0.34, (this.pressDepth || 0) + dt * 0.5);
+      f.y = 1.4 - this.pressDepth * 3.6;
       if (this.def.kind === 'wax' && this.state === 'live') {
         var held = performance.now() - this.pressStart;
         if (held > 320) this.cracks.visible = true;
@@ -615,17 +534,9 @@
     var mem = this.skinMem;
     var geo = this.skinGeo, arr = geo.attributes.position.array;
     var pressed = this.pressing;
+    var decay = Math.exp(-dt / this.memory);
+    var dent = 0;
     var n = arr.length / 3;
-
-    /* release: one damped bounce, ~1.3 s back to 10 % with a small overshoot */
-    var amp = 1;
-    if (!pressed) {
-      this.memT += dt;
-      amp = Math.exp(-this.memT / 0.52) * Math.cos((Math.PI * 2 * this.memT) / 2.2);
-      if (Math.abs(amp) < 0.004 && this.memT > 1.2) { amp = 0; this.memT = 99; }
-    } else {
-      this.memT = 0;
-    }
 
     for (var i = 0; i < n; i++) {
       var idl = ids[i], wl = wts[i];
@@ -641,31 +552,20 @@
         mem[3 * i + 1] = sy - base[3 * i + 1];
         mem[3 * i + 2] = sz - base[3 * i + 2];
       } else {
-        mem[3 * i] *= (i === 0 ? 1 : 1);
+        mem[3 * i] *= decay; mem[3 * i + 1] *= decay; mem[3 * i + 2] *= decay;
       }
-    }
 
-    /* lateral push-out: whatever goes down has to go sideways */
-    var dentSig = 0;
-    if (this.topIdx >= 0) dentSig = -mem[3 * this.topIdx + 1] / (this.bodyR || 1);
-    if (dentSig < 0) dentSig = 0;
-    var bulgeK = 0.25 * dentSig;
+      arr[3 * i] = base[3 * i] + mem[3 * i];
+      arr[3 * i + 1] = base[3 * i + 1] + mem[3 * i + 1];
+      arr[3 * i + 2] = base[3 * i + 2] + mem[3 * i + 2];
 
-    for (var j = 0; j < n; j++) {
-      var bx = base[3 * j], by = base[3 * j + 1], bz = base[3 * j + 2];
-      var mx = mem[3 * j] * amp, my = mem[3 * j + 1] * amp, mz = mem[3 * j + 2] * amp;
-      var fall = 1 - Math.min(1, Math.abs(by) / (0.55 * (this.bodyR || 1)));
-      var grow = 1 + bulgeK * amp * fall;
-      arr[3 * j] = (bx + mx) * grow;
-      arr[3 * j + 1] = by + my;
-      arr[3 * j + 2] = (bz + mz) * grow;
+      if (mem[3 * i + 1] < dent) dent = mem[3 * i + 1];
     }
     geo.attributes.position.needsUpdate = true;
     geo.computeVertexNormals();
 
-    var dent = -mem[3 * (this.topIdx >= 0 ? this.topIdx : 0) + 1];
     if (this.depthEl && this.pressing) {
-      this.depthEl.textContent = Math.min(100, Math.round((dent / (0.42 * this.bodyR)) * 100)) + '%';
+      this.depthEl.textContent = Math.min(100, Math.round((-dent / 0.34) * 100)) + '%';
     }
   };
 
