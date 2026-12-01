@@ -20,9 +20,9 @@
     <div class="brand">Crunchy<span class="dot"> Squishy</span></div>
     <p class="tagline">Squeeze it. Hear the crunch. Find yours.</p>
     <nav class="nav" aria-label="Main">
-      <a href="/" class="active" aria-current="page">Home</a>
       <a href="/crunchy-squishy-dumpling/">Dumpling</a>
       <a href="/crunchy-squishy-soap/">Soap</a>
+      <a href="/" class="active" aria-current="page">Home</a>
       <a href="/crunchy-squishy-butter/" class="soon">Butter</a>
       <a href="/crunchy-squishy-cheese/" class="soon">Cheese</a>
     </nav>
@@ -37,9 +37,7 @@
 
   <section class="container">
     <div class="toy-card">
-      <div class="toy-stage" data-toy3d="dumpling"></div>
-      <p class="toy-hint">Tap to poke &middot; press and hold to squeeze</p>
-      <div class="toy-counter" aria-live="polite">Squeezes <b data-count="dumpling">0</b></div>
+      <iframe class="toy-iframe" src="/toy.html" title="Crunchy squishy toy"></iframe>
     </div>
   </section>
 
@@ -119,10 +117,8 @@
   <input class="volume" type="range" data-volume min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <script src="/assets/audio.js" defer></script>
 <script src="/assets/toy.js" defer></script>
-<script src="/assets/toy3d.js" defer></script>
 <script src="/assets/main.js" defer></script>
 </body>
 </html>
