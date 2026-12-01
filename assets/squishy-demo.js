@@ -1024,8 +1024,8 @@
             if (buffers.release) ok++;
             if (buffers.drag) ok++;
             if (buffers.thud) ok++;
-            if (ok === 0) setAudioStatus('音源加载失败，请检查网络后刷新');
-            else if (audioUnlocked) setAudioStatus('声音已就绪 · 真实录音（CC0），按得越深声音越大');
+            if (ok === 0) setAudioStatus('Audio failed to load — check your network and refresh');
+            else if (audioUnlocked) setAudioStatus('Sound ready · real recordings (CC0), deeper squeeze = louder');
           });
         }
 
@@ -1038,7 +1038,7 @@
           // 2) Create + resume the context inside the same gesture.
           if (!audioCtx) {
             var AC = window.AudioContext || window.webkitAudioContext;
-            if (!AC) { setAudioStatus('这个浏览器不支持 Web Audio'); return; }
+            if (!AC) { setAudioStatus('This browser does not support Web Audio'); return; }
             try { audioCtx = new AC({ latencyHint: 'interactive' }); }
             catch (e) { audioCtx = new AC(); }
             masterGain = audioCtx.createGain();
@@ -1061,7 +1061,7 @@
           }
           audioUnlocked = true;
           loadBuffers();
-          setAudioStatus('声音已开启 · iPhone 静音键开着也能响，捏一下试试');
+          setAudioStatus('Sound on · squeeze to try it');
         }
         document.addEventListener('visibilitychange', function () {
           if (!document.hidden && audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
@@ -1434,7 +1434,7 @@
           state.mode = m;
           document.getElementById('modeAir').setAttribute('aria-pressed', m === 'air' ? 'true' : 'false');
           document.getElementById('modeCrisp').setAttribute('aria-pressed', m === 'crisp' ? 'true' : 'false');
-          modeBadge.textContent = m === 'air' ? '空气感模式' : '脆皮模式';
+          modeBadge.textContent = m === 'air' ? 'Air mode' : 'Crisp mode';
           applyGloss();
         }
         document.getElementById('modeAir').addEventListener('click', function () { setMode('air'); });
@@ -1453,8 +1453,8 @@
           unlockAudio();
           state.sound = !state.sound;
           sw.setAttribute('aria-checked', state.sound ? 'true' : 'false');
-          if (state.sound) { setAudioStatus('声音已开启 · iPhone 静音键开着也能响，捏一下试试'); playRelease(0.6, 0.3); }
-          else setAudioStatus('声音已关闭');
+          if (state.sound) { setAudioStatus('Sound on · squeeze to try it'); playRelease(0.6, 0.3); }
+          else setAudioStatus('Sound off');
         });
 
         document.getElementById('btnReset').addEventListener('click', function () {
@@ -1515,7 +1515,7 @@
               setTimeout(function () { playCrack(0.85, 3); }, 800);
               setTimeout(function () { playRelease(0.85, 0.8); }, 1300);
             } else if (++tries < 15) setTimeout(go, 120);
-            else setAudioStatus('音源还在加载，稍等一秒再点一次');
+            else setAudioStatus('Audio still loading — try again in a second');
           })();
         }
         document.getElementById('btnTestSound').addEventListener('click', testSound);

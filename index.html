@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Crunchy Squishy — Squeeze It, Hear the Crunch, Find Yours</title>
-<meta name="description" content="Crunchy squishy toys that crackle when you squeeze them. A buyer's guide with playable toys and real links to buy dumpling, soap, butter, and cheese squishies.">
+<title>Crunchy Squishy — Squeeze It. Hear the Crunch. Find Yours.</title>
+<meta name="description" content="Crunchy squishy toys crackle when you squeeze them. Play one right here, learn what the real ones feel like, and see where to buy a dumpling or soap crunchy squishy.">
 <meta name="robots" content="index,follow">
-<meta property="og:title" content="Crunchy Squishy — Squeeze It, Hear the Crunch, Find Yours">
-<meta property="og:description" content="A buyer's guide to crunchy squishy toys, with playable toys and real links to buy them.">
+<link rel="canonical" href="https://crunchysquishyguide.com/">
+<meta property="og:title" content="Crunchy Squishy — Squeeze It. Hear the Crunch. Find Yours.">
+<meta property="og:description" content="A buyer's guide to crunchy squishy toys, with a playable toy and real links to buy one.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/styles.css">
-<link rel="stylesheet" href="/assets/squishy-demo.css">
 </head>
 <body>
 <header class="site-header">
@@ -23,164 +23,90 @@
     <nav class="nav" aria-label="Main">
       <a href="/crunchy-squishy-dumpling/">Dumpling</a>
       <a href="/crunchy-squishy-soap/">Soap</a>
-      <a href="/" class="active" aria-current="page">Home</a>
       <a href="/crunchy-squishy-butter/" class="soon">Butter</a>
       <a href="/crunchy-squishy-cheese/" class="soon">Cheese</a>
     </nav>
   </div>
 </header>
 
-<main>
-  <section class="hero container">
+<main class="container">
+  <section class="hero">
     <h1>Crunchy Squishy</h1>
     <p class="tagline">Squeeze it. Hear the crunch. Find yours.</p>
   </section>
 
-  <section class="container">
-    <div class="squishy-wrap"><div class="squishy-lab">
-<div class="lab-layout">
-        <!-- ============ STAGE ============ -->
-        <section class="stage-card" aria-label="3D 捏捏演示区">
-          <div class="stage" id="stage">
-            <div class="stage-fallback" id="stageFallback">
-              <div class="big">🥟</div>
-              <p><b>3D 玩具没能加载出来。</b><br />多半是当前浏览器不支持 WebGL，或者网络太慢、脚本还没下完。刷新一次，或换 Safari / Chrome 打开就能捏了。</p>
-            </div>
-            <div class="stage-stats">
-              <div class="stat">捏了 <span id="statCount">0</span> 次</div>
-              <div class="stat">最深凹陷 <span id="statDepth">0%</span></div>
-            </div>
-            <div class="mode-badge" id="modeBadge">空气感模式</div>
-            <div class="stage-hint" id="stageHint">👆 按住压 · 拖动揉 · 双指拉长</div>
-          </div>
-          <div class="stage-foot">
-            
-            <div class="foot-actions">
-              <button class="btn" id="btnSoundTest" type="button">🔊 开声音 / 试听</button>
-              <button class="btn ghost" id="btnAuto" type="button">替我捏一下</button>
-              <button class="btn" id="btnReset" type="button">恢复原形</button>
-            </div>
-          </div>
-        </section>
-
-        <!-- ============ PANEL ============ -->
-        <aside class="panel">
-          <div class="lab-card">
-            <h2>选个玩具</h2>
-            
-            <div class="toy-grid" role="group" aria-label="选择玩具">
-              <button class="toy-btn" type="button" data-toy="dumpling" aria-pressed="true">
-                <span class="emoji">🥟</span><span class="name">饺子团</span>
-              </button>
-              <button class="toy-btn" type="button" data-toy="soap" aria-pressed="false">
-                <span class="emoji">🧼</span><span class="name">香皂块</span>
-              </button>
-              <button class="toy-btn" type="button" data-toy="salmon" aria-pressed="false">
-                <span class="emoji">🍣</span><span class="name">三文鱼片</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="lab-card">
-            <h2>手感模式</h2>
-            
-            <div class="seg" role="group" aria-label="手感模式">
-              <button type="button" id="modeAir" aria-pressed="true">空气感<small>大范围 · 慢回弹</small></button>
-              <button type="button" id="modeCrisp" aria-pressed="false">脆皮<small>整片开裂 · 软芯渗出</small></button>
-            </div>
-          </div>
-
-          <div class="lab-card">
-            <h2>手感调校</h2>
-            
-
-            <div class="slider-row">
-              <div class="slider-head"><label for="rngFirm">硬度（弹簧刚度）</label><output id="outFirm">60</output></div>
-              
-              <input type="range" id="rngFirm" min="0" max="100" value="60" />
-            </div>
-
-            <div class="slider-row">
-              <div class="slider-head"><label for="rngPersist">凹痕保留</label><output id="outPersist">70</output></div>
-              
-              <input type="range" id="rngPersist" min="0" max="100" value="70" />
-            </div>
-
-            <div class="slider-row">
-              <div class="slider-head"><label for="rngGloss">油润高光</label><output id="outGloss">65</output></div>
-              
-              <input type="range" id="rngGloss" min="0" max="100" value="65" />
-            </div>
-
-            <div class="toggle-row">
-              <span>ASMR 音效（按实测频谱重配 · 闷响 / 脆裂 / 回弹）</span>
-              <button class="switch" id="swSound" type="button" role="switch" aria-checked="true" aria-label="音效开关"></button>
-            </div>
-            <p class="audio-status" id="audioStatus">声音未开启 · 点画面或按试听开启</p>
-            <div class="slider-row">
-              <div class="slider-head"><label for="rngVol">音量</label><output id="outVol">90</output></div>
-              <input type="range" id="rngVol" min="0" max="100" value="90" />
-            </div>
-            <button class="btn ghost" id="btnTestSound" type="button" style="width:100%">🔊 试听：轻触 + 挤压 + 脆裂 + 回弹</button>
-            
-          </div>
-        </aside>
+  <section class="layout">
+    <div class="toy-col">
+      <div class="stage" data-squishy="dumpling" data-count="#statCount" data-depth="#statDepth" aria-label="Interactive squishy dumpling">
+        <div class="stage-stats">
+          <div class="stat">Squeezes <span id="statCount">0</span></div>
+          <div class="stat">Dent <span id="statDepth">0%</span></div>
+        </div>
+        <div class="stage-hint">Press and hold · drag to knead</div>
       </div>
+      <div class="stage-foot">
+        <button class="btn ghost" type="button" data-reset>Reset the toy</button>
+      </div>
+      <p class="headphone-hint" data-sound-hint>🎧 Headphones make the crunch easier to hear. Sound starts on your first press.</p>
+    </div>
 
-      <!-- ============ 本版对照（诊断 → 修复） ============ -->
-      
-</div></div>
+    <div>
+      <section class="section">
+        <h2><span class="kicker">What is a crunchy squishy?</span>A crisp shell over a soft core</h2>
+        <p class="lead">A crunchy squishy is a soft toy with something crisp inside or on the outside that crackles when you squeeze it.</p>
+        <p>It is not a slow-rise foam squishy: that one is silent and gives back slowly. And it is not a wax toy, where a thin shell cracks once and the toy is finished. A crunchy squishy crunches again on the next squeeze.</p>
+      </section>
+
+      <section class="section">
+        <h2><span class="kicker">How this demo works</span>Press and hold, then let go</h2>
+        <p>The dumpling above is a volume-preserving soft body: pressing the top pushes the fill sideways, the dent stays where your finger is, and it drifts back in about a second. Hold longer for a deeper dent.</p>
+      </section>
+    </div>
   </section>
 
-  <section class="container section">
-    <h2><span class="kicker">What is a crunchy squishy?</span>The crisp shell over a soft core</h2>
-    <p class="lead">A crunchy squishy has a crisp outer layer or a textured filling that crackles when you squeeze it, wrapped around a soft core.</p>
-    <p>It's the opposite of a slow-rise foam squishy, which stays quiet and bounces back slowly. And it's different from a wax-crack toy, where a thin wax shell shatters once and it's done. Crunchy squishies crunch again and again.</p>
-  </section>
-
-  <section class="container section crispy-corner">
-    <h2><span class="kicker">The crispy corner</span>One-time wax crack</h2>
-    <p>Some toys use a thin wax shell instead of beads. Press one to feel the difference: the shell cracks once, the soft middle pushes out, and it stays broken until you get a fresh one.</p>
+  <section class="section crispy-corner">
+    <h2><span class="kicker">The crispy corner</span>Crack once, then it is done</h2>
+    <p>Some toys are a thin wax shell over a soft middle. Press one and it breaks once, in a few big pieces, and that is the end of that toy. Tap it instead of pressing and it only knocks.</p>
     <div class="crispy-grid">
       <div class="crispy-item">
-        <div class="toy-stage" data-toy="goose-egg"></div>
+        <div class="stage stage-sm" data-squishy="goose-egg" aria-label="Wax goose egg"></div>
         <div class="nm">Goose Egg</div>
-        <button class="get-fresh" data-fresh-btn="goose-egg" disabled>Get a fresh one</button>
+        <button class="get-fresh" type="button" data-fresh="goose-egg" hidden>Get a fresh one</button>
       </div>
       <div class="crispy-item">
-        <div class="toy-stage" data-toy="sweet-potato"></div>
+        <div class="stage stage-sm" data-squishy="sweet-potato" aria-label="Wax sweet potato"></div>
         <div class="nm">Sweet Potato</div>
-        <button class="get-fresh" data-fresh-btn="sweet-potato" disabled>Get a fresh one</button>
+        <button class="get-fresh" type="button" data-fresh="sweet-potato" hidden>Get a fresh one</button>
       </div>
       <div class="crispy-item">
-        <div class="toy-stage" data-toy="pineapple-bun"></div>
+        <div class="stage stage-sm" data-squishy="pineapple-bun" aria-label="Wax pineapple bun"></div>
         <div class="nm">Pineapple Bun</div>
-        <button class="get-fresh" data-fresh-btn="pineapple-bun" disabled>Get a fresh one</button>
+        <button class="get-fresh" type="button" data-fresh="pineapple-bun" hidden>Get a fresh one</button>
       </div>
       <div class="crispy-item">
-        <div class="toy-stage" data-toy="milk-brick"></div>
+        <div class="stage stage-sm" data-squishy="milk-brick" aria-label="Wax milk brick"></div>
         <div class="nm">Milk Brick</div>
-        <button class="get-fresh" data-fresh-btn="milk-brick" disabled>Get a fresh one</button>
+        <button class="get-fresh" type="button" data-fresh="milk-brick" hidden>Get a fresh one</button>
       </div>
       <div class="crispy-item">
-        <div class="toy-stage" data-toy="oreo"></div>
+        <div class="stage stage-sm" data-squishy="oreo" aria-label="Wax oreo"></div>
         <div class="nm">Oreo</div>
-        <button class="get-fresh" data-fresh-btn="oreo" disabled>Get a fresh one</button>
+        <button class="get-fresh" type="button" data-fresh="oreo" hidden>Get a fresh one</button>
       </div>
     </div>
   </section>
 
-  <section class="container section">
+  <section class="section">
     <h2>Pick a style</h2>
     <div class="index-grid">
-      <a class="card" href="/crunchy-squishy-dumpling/"><span class="t">Squishy Dumpling</span><span class="d">Reusable bead crunch, fast rebound</span></a>
-      <a class="card" href="/crunchy-squishy-soap/"><span class="t">Crunchy Soap Squishy</span><span class="d">The loudest crunch, full-hand squeeze</span></a>
+      <a class="card" href="/crunchy-squishy-dumpling/"><span class="t">Crunchy Squishy Dumpling</span><span class="d">Bead crunch, pleated top, fast return</span></a>
+      <a class="card" href="/crunchy-squishy-soap/"><span class="t">Crunchy Soap Squishy</span><span class="d">The loudest crunch, made for a whole-hand squeeze</span></a>
       <span class="card soon"><span class="t">Butter<span class="tag">Guide soon</span></span><span class="d">Coming soon</span></span>
       <span class="card soon"><span class="t">Cheese<span class="tag">Guide soon</span></span><span class="d">Coming soon</span></span>
     </div>
   </section>
 
-  <section class="container section">
+  <section class="section">
     <div class="safety">
       <h3>Quick safety note</h3>
       <p>These are toys, not food. Follow the age guidance on each product page. Toys filled with small beads contain small parts — keep them away from young children.</p>
@@ -194,24 +120,20 @@
       <a href="/">Home</a>
       <a href="/crunchy-squishy-dumpling/">Dumpling</a>
       <a href="/crunchy-squishy-soap/">Soap</a>
-      <a href="/crunchy-squishy-butter/">Butter</a>
-      <a href="/crunchy-squishy-cheese/">Cheese</a>
     </nav>
     <p>Prices as listed Dec 1, 2026 — check the store for the current price.</p>
-    <!-- Affiliate disclosure footer goes here once affiliate links are live. -->
   </div>
 </footer>
 
 <div class="sound-bar" role="group" aria-label="Sound controls">
-  <button class="sound-toggle" data-sound-toggle aria-pressed="true">🔊</button>
+  <button class="sound-toggle" type="button" data-sound-toggle aria-pressed="true" aria-label="Sound on or off">🔊</button>
   <span class="sound-label">Sound</span>
-  <input class="volume" type="range" data-volume min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
+  <input class="volume" type="range" data-volume min="0" max="1" step="0.01" value="0.85" aria-label="Volume">
 </div>
 
-<script src="/assets/audio.js" defer></script>
-<script src="/assets/toy.js" defer></script>
-<script src="/assets/three.min.js" defer></script>
-<script src="/assets/squishy-demo.js" defer></script>
-<script src="/assets/main.js" defer></script>
+<script src="/assets/three.min.js"></script>
+<script src="/assets/softbody.js"></script>
+<script src="/assets/toy-audio.js"></script>
+<script src="/assets/toy.js"></script>
 </body>
 </html>

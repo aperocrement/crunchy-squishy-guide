@@ -3,9 +3,9 @@
   'use strict';
 
   function initToys() {
-    var stages = document.querySelectorAll('[data-toy]');
+    var stages = document.querySelectorAll('[data-toy-2d]');
     for (var i = 0; i < stages.length; i++) {
-      CrunchyToy.create(stages[i], stages[i].getAttribute('data-toy'));
+      CrunchyToy.create(stages[i], stages[i].getAttribute('data-toy-2d'));
     }
   }
 
