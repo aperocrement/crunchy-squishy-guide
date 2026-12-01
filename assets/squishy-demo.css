@@ -1,5 +1,5 @@
 
-      .squishy-lab{
+      :root{
         --bg:#fdf3e7;
         --bg-soft:#fffaf3;
         --card:#ffffff;
@@ -17,7 +17,7 @@
         --stage-b:#ffd9c2;
       }
       @media (prefers-color-scheme: dark){
-        .squishy-lab{
+        :root{
           --bg:#221812;
           --bg-soft:#2a1e16;
           --card:#31231a;
