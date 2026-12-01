@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/squishy-demo.css">
 </head>
 <body>
 <header class="site-header">
@@ -35,20 +36,100 @@
     <p class="tagline">Squeeze it. Hear the crunch. Find yours.</p>
   </section>
 
-  <section class="layout">
-    <div class="toy-col">
-      <div class="stage" data-squishy="dumpling" data-count="#statCount" data-depth="#statDepth" aria-label="Interactive squishy dumpling">
-        <div class="stage-stats">
-          <div class="stat">Squeezes <span id="statCount">0</span></div>
-          <div class="stat">Dent <span id="statDepth">0%</span></div>
-        </div>
-        <div class="stage-hint">Press and hold · drag to knead</div>
+  <section class="squishy-layout">
+    <div class="squishy-wrap"><div class="squishy-lab">
+<div class="lab-layout">
+        <!-- ============ STAGE ============ -->
+        <section class="stage-card" aria-label="3D squishy demo">
+          <div class="stage" id="stage">
+            <div class="stage-fallback" id="stageFallback">
+              <div class="big">🥟</div>
+              <p><b>3D toy failed to load.</b><br />Your browser may not support WebGL, or the network is slow. Refresh, or try Safari / Chrome.</p>
+            </div>
+            <div class="stage-stats">
+              <div class="stat">Squeezed <span id="statCount">0</span>×</div>
+              <div class="stat">Max dent <span id="statDepth">0%</span></div>
+            </div>
+            <div class="mode-badge" id="modeBadge">Air mode</div>
+            <div class="stage-hint" id="stageHint">👆 Hold to squeeze · drag to knead · pinch to stretch</div>
+          </div>
+          <div class="stage-foot">
+            
+            <div class="foot-actions">
+              <button class="btn" id="btnSoundTest" type="button">🔊 Sound / test</button>
+              <button class="btn ghost" id="btnAuto" type="button">Squeeze for me</button>
+              <button class="btn" id="btnReset" type="button">Reset</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ PANEL ============ -->
+        <aside class="panel">
+          <div class="lab-card">
+            <h2>Pick a toy</h2>
+            
+            <div class="toy-grid" role="group" aria-label="Pick a toy">
+              <button class="toy-btn" type="button" data-toy="dumpling" aria-pressed="true">
+                <span class="emoji">🥟</span><span class="name">Dumpling</span>
+              </button>
+              <button class="toy-btn" type="button" data-toy="soap" aria-pressed="false">
+                <span class="emoji">🧼</span><span class="name">Soap</span>
+              </button>
+              <button class="toy-btn" type="button" data-toy="salmon" aria-pressed="false">
+                <span class="emoji">🍣</span><span class="name">Salmon</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lab-card">
+            <h2>Feel</h2>
+            
+            <div class="seg" role="group" aria-label="Feel mode">
+              <button type="button" id="modeAir" aria-pressed="true">Air<small>Soft · slow rebound</small></button>
+              <button type="button" id="modeCrisp" aria-pressed="false">Crisp<small>Shell cracks · core oozes</small></button>
+            </div>
+          </div>
+
+          <div class="lab-card">
+            <h2>Feel tuning</h2>
+            
+
+            <div class="slider-row">
+              <div class="slider-head"><label for="rngFirm">Firmness</label><output id="outFirm">60</output></div>
+              
+              <input type="range" id="rngFirm" min="0" max="100" value="60" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head"><label for="rngPersist">Dent retention</label><output id="outPersist">70</output></div>
+              
+              <input type="range" id="rngPersist" min="0" max="100" value="70" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head"><label for="rngGloss">Gloss</label><output id="outGloss">65</output></div>
+              
+              <input type="range" id="rngGloss" min="0" max="100" value="65" />
+            </div>
+
+            <div class="toggle-row">
+              <span>ASMR sound (thump / crack / rebound)</span>
+              <button class="switch" id="swSound" type="button" role="switch" aria-checked="true" aria-label="Sound switch"></button>
+            </div>
+            <p class="audio-status" id="audioStatus">Sound off · tap the toy or press Test</p>
+            <div class="slider-row">
+              <div class="slider-head"><label for="rngVol">Volume</label><output id="outVol">90</output></div>
+              <input type="range" id="rngVol" min="0" max="100" value="90" />
+            </div>
+            <button class="btn ghost" id="btnTestSound" type="button" style="width:100%">🔊 Test: tap + squeeze + crack + rebound</button>
+            
+          </div>
+        </aside>
       </div>
-      <div class="stage-foot">
-        <button class="btn ghost" type="button" data-reset>Reset the toy</button>
-      </div>
-      <p class="headphone-hint" data-sound-hint>🎧 Headphones make the crunch easier to hear. Sound starts on your first press.</p>
-    </div>
+
+      
+      
+</div></div>
 
     <div>
       <section class="section">
@@ -132,6 +213,7 @@
 </div>
 
 <script src="/assets/three.min.js"></script>
+<script src="/assets/squishy-demo.js"></script>
 <script src="/assets/softbody.js"></script>
 <script src="/assets/toy-audio.js"></script>
 <script src="/assets/toy.js"></script>
