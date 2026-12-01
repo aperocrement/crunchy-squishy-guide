@@ -9,6 +9,14 @@
     }
   }
 
+  function initToys3D() {
+    if (!window.CrunchyToy3D) return;
+    var stages = document.querySelectorAll('[data-toy3d]');
+    for (var i = 0; i < stages.length; i++) {
+      CrunchyToy3D.create(stages[i], stages[i].getAttribute('data-toy3d'));
+    }
+  }
+
   function initSoundBar() {
     var toggle = document.querySelector('[data-sound-toggle]');
     var volume = document.querySelector('[data-volume]');
@@ -65,6 +73,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     initToys();
+    initToys3D();
     initSoundBar();
     initHeadphonePrompt();
   });

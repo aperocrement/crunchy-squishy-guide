@@ -1,6 +1,6 @@
 /* Crunchy Squishy — synthesized sound engine (Web Audio).
-   NOTE: synthetic, never heard by a human ear. Test on a real phone before
-   publishing, or replace with recordings of a real crunchy squishy. */
+   Richer layered synthesis: bead-crunch + soft foam squish + elastic pop.
+   NOTE: still synthetic; a real recording would be even better. Test on a real phone. */
 (function () {
   'use strict';
   var ctx = null, master = null, noiseBuf = null;
@@ -28,18 +28,35 @@
   function setVolume(v) { state.volume = Math.max(0, Math.min(1, v)); applyGain(); }
   function isEnabled() { return state.enabled; }
 
+  // band-passed noise burst with attack/decay envelope
   function noise(dur, freq, q, type, gain, attack, decay) {
     var c = ensureCtx(); if (!c) return;
     var src = c.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
     var f = c.createBiquadFilter(); f.type = type || 'bandpass'; f.frequency.value = freq; f.Q.value = q || 1;
     var g = c.createGain();
     var t = c.currentTime;
-    var a = attack || 0.005, dcy = decay || dur;
+    var a = attack || 0.004, dcy = (decay === undefined ? dur : decay);
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(Math.max(0.0001, gain), t + a);
     g.gain.exponentialRampToValueAtTime(0.0001, t + a + dcy);
     src.connect(f); f.connect(g); g.connect(master);
-    src.start(t); src.stop(t + a + dcy + 0.02);
+    src.start(t); src.stop(t + a + dcy + 0.03);
+  }
+
+  // filter sweep over noise (foam / air)
+  function noiseSweep(dur, f0, f1, gain, attack, decay) {
+    var c = ensureCtx(); if (!c) return;
+    var src = c.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+    var f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(f0, c.currentTime);
+    f.frequency.exponentialRampToValueAtTime(Math.max(40, f1), c.currentTime + dur); f.Q.value = 0.8;
+    var g = c.createGain();
+    var t = c.currentTime;
+    var a = attack || 0.02, dcy = (decay === undefined ? dur : decay);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0001, gain), t + a);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + a + dcy);
+    src.connect(f); f.connect(g); g.connect(master);
+    src.start(t); src.stop(t + a + dcy + 0.03);
   }
 
   function tone(freq, dur, gain, type, slideTo) {
@@ -49,48 +66,65 @@
     if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, c.currentTime + dur);
     var g = c.createGain(); var t = c.currentTime;
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(Math.max(0.0001, gain), t + 0.005);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0001, gain), t + 0.006);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.02);
   }
 
-  function tap() {
-    noise(0.03, 900, 1.2, 'bandpass', 0.26, 0.003, 0.03);
-    setTimeout(function () { noise(0.03, 700, 1.2, 'bandpass', 0.18, 0.003, 0.03); }, 60);
-  }
-
-  function creak() {
-    noise(0.28, 320, 3, 'lowpass', 0.15, 0.03, 0.25);
-    tone(180, 0.22, 0.05, 'triangle', 90);
-  }
-
-  function crunch() {
-    noise(0.1, 2200, 1.5, 'highpass', 0.28, 0.002, 0.09);
-    for (var i = 0; i < 7; i++) {
+  // many short crisp bead pops (the "crunch")
+  function beadPops(n, spread, f0, f1, gain) {
+    for (var i = 0; i < n; i++) {
       (function (i) {
         setTimeout(function () {
-          noise(0.018, 1800 + Math.random() * 2600, 2, 'bandpass', 0.2, 0.001, 0.016);
-        }, i * 16 + Math.random() * 10);
+          noise(0.012 + Math.random() * 0.02, f0 + Math.random() * (f1 - f0), 3, 'bandpass', gain * (0.6 + Math.random() * 0.4), 0.001, 0.015);
+        }, i * spread + Math.random() * spread);
       })(i);
     }
-    tone(95, 0.09, 0.1, 'sine', 60);
   }
 
+  // light tap / poke
+  function tap() {
+    noise(0.028, 950, 1.4, 'bandpass', 0.22, 0.003, 0.028);
+    setTimeout(function () { noise(0.028, 720, 1.4, 'bandpass', 0.16, 0.003, 0.028); }, 55);
+  }
+
+  // creak (half-press)
+  function creak() {
+    noise(0.28, 320, 3, 'lowpass', 0.13, 0.03, 0.25);
+    tone(180, 0.22, 0.045, 'triangle', 90);
+  }
+
+  // soft foam/air press — the body of the squeeze
+  function squish() {
+    noiseSweep(0.28, 700, 160, 0.16, 0.03, 0.26);
+    tone(95, 0.2, 0.07, 'sine', 60);
+  }
+
+  // satisfying bead crunch: crackle + body + thump
+  function crunch() {
+    noise(0.09, 2400, 1.2, 'highpass', 0.2, 0.002, 0.08);
+    beadPops(14, 13, 1600, 5200, 0.2);
+    noiseSweep(0.14, 900, 200, 0.14, 0.01, 0.13);
+    tone(88, 0.12, 0.12, 'sine', 55);
+  }
+
+  // elastic rebound pop — "boing"
+  function pop() {
+    tone(180, 0.14, 0.11, 'sine', 380);
+    noise(0.05, 1200, 1, 'bandpass', 0.12, 0.002, 0.045);
+  }
+
+  // one-time wax crack (crispy corner)
   function crack() {
     tone(2400, 0.05, 0.12, 'square', 500);
-    noise(0.16, 3400, 1, 'highpass', 0.32, 0.001, 0.14);
-    for (var i = 0; i < 12; i++) {
-      (function (i) {
-        setTimeout(function () {
-          noise(0.02, 2600 + Math.random() * 3800, 3, 'bandpass', 0.18, 0.001, 0.018);
-        }, i * 9 + Math.random() * 8);
-      })(i);
-    }
+    noise(0.16, 3400, 1, 'highpass', 0.3, 0.001, 0.14);
+    beadPops(12, 9, 2600, 6400, 0.17);
     tone(140, 0.1, 0.08, 'sine', 70);
   }
 
   window.CrunchyAudio = {
     ensureCtx: ensureCtx, setEnabled: setEnabled, setVolume: setVolume,
-    isEnabled: isEnabled, tap: tap, creak: creak, crunch: crunch, crack: crack
+    isEnabled: isEnabled, tap: tap, creak: creak, squish: squish,
+    crunch: crunch, pop: pop, crack: crack
   };
 })();
