@@ -166,12 +166,12 @@
 
         var TOYS = {
           dumpling: { build: buildDumpling, scale: [0.94, 0.95, 1.0], color: 0xf8ecd6, attenuation: 0xf2cf9e, attDist: 2.2, roughness: 0.38, transmission: 0.55, thickness: 1.2, core: [1.0, 0.79, 0.47], oozeMul: 1.0 }, // core deepened from (1,.88,.64): against pale dough the old tint was invisible when it bulged through cracks
-          soap:     { build: buildSoap,     scale: [1.0, 1.0, 1.0],   color: 0xf3e9dc, attenuation: 0xe6d9c3, attDist: 2.2, roughness: 0.30, transmission: 0.50, thickness: 1.2, core: [1.0, 1.0, 1.0], oozeMul: 1.0 },
+          soap:     { build: buildSoap,     scale: [1.0, 1.0, 1.0],   color: 0xaecde8, attenuation: 0x93bcdd, attDist: 2.2, roughness: 0.30, transmission: 0.48, thickness: 1.2, core: [1.0, 1.0, 1.0], oozeMul: 1.0 },
           // salmon: transmission cut 0.85 -> 0.50 and attenuation deepened +
           // shortened, so light stops washing the flesh out to pale peach;
           // ooze nearly off (a fish fillet has no soft core to bulge out,
           // and the ooze lift was part of why pressing it looked like swelling)
-          salmon:   { build: buildSalmon,   scale: [1.0, 1.0, 1.0],   color: 0xffffff, attenuation: 0xff5a26, attDist: 1.0, roughness: 0.20, transmission: 0.42, thickness: 1.1, core: [1.0, 0.38, 0.20], oozeMul: 0.3 }
+          salmon:   { build: buildSalmon,   scale: [1.0, 1.0, 1.0],   color: 0xffa75e, attenuation: 0xff5a26, attDist: 0.65, roughness: 0.20, transmission: 0.28, thickness: 1.1, core: [1.0, 0.38, 0.20], oozeMul: 0.3 }
         };
 
         /* ================= three setup ================= */
