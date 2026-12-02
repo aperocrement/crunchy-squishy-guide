@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SLUMBERPOP 3D — Bedtime Wax-Crack &amp; Taba Squishy ASMR Studio</title>
+  <title>Crunchy Squishy — Squeeze It, Hear the Crunch</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -129,20 +129,7 @@
 <link rel="stylesheet" href="/assets/styles.css">
 </head>
 <body class="w-full flex flex-col">
-<header class="site-header">
-  <div class="container">
-    <div class="brand">Crunchy<span class="dot"> Squishy</span></div>
-    <nav class="nav" aria-label="Main">
-      <a href="/crunchy-squishy-dumpling/">Dumpling</a>
-      <a href="/crunchy-squishy-soap/">Soap</a>
-      <a href="/crunchy-squishy-butter/">Butter</a>
-      <a href="/crunchy-squishy-cheese/">Cheese</a>
-    </nav>
-  </div>
-</header>
-
-
-  <!-- Top Studio Bar -->
+<!-- Top Studio Bar -->
   <header class="shrink-0 z-20 px-3 sm:px-5 pt-2.5 pb-1.5 flex items-center justify-between gap-2">
     <div class="flex items-center gap-2.5 min-w-0">
       <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-amber-300 via-orange-400 to-rose-400 flex items-center justify-center text-stone-900 shadow-md shrink-0">
@@ -150,7 +137,7 @@
       </div>
       <div class="min-w-0">
         <div class="flex items-center gap-2">
-          <h1 class="text-sm sm:text-base font-extrabold tracking-tight truncate">SLUMBERPOP 3D</h1>
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight truncate">Crunchy Squishy</h1>
           <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide bg-amber-400/15 text-amber-300">
             Bedtime ASMR Studio
           </span>
@@ -182,6 +169,8 @@
         <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
         <span class="hidden sm:inline">Sound Lab</span>
       </button>
+
+      <a href="#buy" class="glass-panel px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition hover:scale-[1.02]" style="text-decoration:none">🛒<span class="hidden sm:inline">Buy</span></a>
 
       <button id="muteBtn" type="button" class="glass-panel p-2 rounded-xl transition hover:scale-[1.03]" aria-label="Mute or unmute audio">
         <i id="muteIcon" data-lucide="volume-2" class="w-4 h-4"></i>
@@ -2882,7 +2871,8 @@
     });
   </script>
 
-    <!-- ===== Buying guide below the studio ===== -->
+    <div id="buy" style="background:linear-gradient(#fdf6ee,#ecdcc9);color:#2d221b;padding:32px 0 56px">
+<!-- buying guide -->
   <section class="section container" style="margin-top:28px;padding-bottom:8px">
     <h2><span class="kicker">Where to buy</span>Real crunchy squishies</h2>
 
@@ -2914,5 +2904,6 @@
     <div class="container"><p>Prices as listed — check the store for the current price.</p></div>
   </footer>
 
+</div>
 </body>
 </html>
