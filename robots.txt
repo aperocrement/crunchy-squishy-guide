@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://crunchysquishyguide.com/sitemap.xml
