@@ -157,7 +157,7 @@
 
       <button id="sleepAutoBtn" type="button" class="glass-panel px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition hover:scale-[1.02] border-amber-400/30" title="Hands-free bedtime ASMR: slowly taps, cracks, and kneads the toy so you can drift off to sleep">
         <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
-        <span id="sleepAutoLabel">Sleep Auto</span>
+        <span id="sleepAutoLabel" class="hidden sm:inline">Sleep Auto</span>
       </button>
 
       <button id="speakerModeBtn" type="button" class="glass-panel px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition hover:scale-[1.02]" title="Switch between Phone Speaker Warm Loudness Boost and Binaural Sleep Headphones">
@@ -183,11 +183,11 @@
   </header>
 
   <!-- Main 3D Interactive Stage -->
-  <main class="relative w-full overflow-hidden" style="height:min(82vh,780px)">
+  <main class="relative w-full overflow-hidden" style="height:min(72vh,780px)">
     <div id="threeStage" class="absolute inset-0 w-full h-full cursor-pointer"></div>
 
     <!-- Left Floating Card: Active Squishy & Crispy Coat Integrity -->
-    <div class="absolute top-2 left-3 sm:left-5 z-10 flex flex-col gap-2 max-w-[245px] sm:max-w-[280px] pointer-events-none">
+    <div class="absolute top-2 left-3 sm:left-5 z-10 flex flex-col gap-2 max-w-[188px] sm:max-w-[280px] pointer-events-none">
       <div class="glass-panel rounded-2xl px-3.5 py-2.5 pointer-events-auto">
         <div class="flex items-center gap-2">
           <span id="hudToyEmoji" class="text-lg">🥟</span>

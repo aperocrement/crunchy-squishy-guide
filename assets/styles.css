@@ -317,3 +317,12 @@ a.card:hover { text-decoration: none; border-color: var(--accent); }
 .headphone-hint.gone { display: none; }
 
 .panel-only { display: flex; flex-direction: column; gap: 14px; }
+
+/* Mobile */
+@media (max-width: 640px) {
+  .buy-item { flex-wrap: wrap; row-gap: 8px; padding: 12px 14px; }
+  .buy-item .info { flex: 1 1 100%; }
+  .buy-item .p { margin-left: 0; }
+  .section h2 { font-size: 20px; }
+  .container { padding: 0 14px; }
+}
