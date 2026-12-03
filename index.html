@@ -210,16 +210,7 @@
           </div>
         </div>
 
-        <!-- Re-Dip & Smooth Controls -->
-        <div class="mt-2.5 flex items-center gap-1.5">
-          <button id="redipBtn" type="button" class="flex-1 px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 text-stone-950 text-[11px] font-bold shadow-sm hover:opacity-95 active:scale-95 transition flex items-center justify-center gap-1">
-            <span>🕯️</span>
-            <span>Re-Dip Shell</span>
-          </button>
-          <button id="smoothBtn" type="button" class="px-2.5 py-1.5 rounded-xl subtle-pill text-[11px] font-semibold hover:opacity-85 active:scale-95 transition" title="Smooth sculpted dents &amp; center view">
-            Smooth
-          </button>
-        </div>
+        
       </div>
 
       <!-- Sleep Timer Countdown Pill (shown when active) -->
@@ -232,56 +223,6 @@
       </div>
     </div>
 
-    <!-- Right Floating Controls: ASMR Touch Style & Crispy Shell Material -->
-    <div class="absolute top-2 right-3 sm:right-5 z-10 flex flex-col items-end gap-2 pointer-events-none">
-      <!-- Touch Technique Selector (Learned from YouTube ASMR Chapters: Tap -> Crack -> Slice) -->
-      <div class="glass-panel rounded-2xl p-1.5 pointer-events-auto flex flex-col sm:flex-row gap-1">
-        <button type="button" data-mode="squish" class="mode-btn active px-2.5 py-1.5 rounded-xl text-[11px] font-semibold flex items-center gap-1 transition" title="Press to crack crispy wax &amp; deeply knead soft squishy">
-          <span>🤲</span><span class="hidden sm:inline">Press &amp; Crack</span>
-        </button>
-        <button type="button" data-mode="tap" class="mode-btn px-2.5 py-1.5 rounded-xl text-[11px] font-semibold flex items-center gap-1 transition" title="Gentle fingernail tapping &amp; scratching without breaking shell (YouTube Sleep Trigger)">
-          <span>💅</span><span class="hidden sm:inline">Sleep Tap</span>
-        </button>
-        <button type="button" data-mode="slice" class="mode-btn px-2.5 py-1.5 rounded-xl text-[11px] font-semibold flex items-center gap-1 transition" title="Score &amp; crush cubes smoothly across the surface">
-          <span>🔪</span><span class="hidden sm:inline">Cube Crush</span>
-        </button>
-      </div>
-
-      <!-- Crispy Shell Material Selector -->
-      <div class="glass-panel rounded-2xl p-1.5 pointer-events-auto flex items-center gap-1" title="Select Crispy ASMR Shell Material">
-        <span class="text-[10px] font-semibold px-1.5 hidden sm:inline" style="color: var(--text-secondary);">Coat:</span>
-        <button type="button" data-coat="paraffin" class="coat-btn active w-6 h-6 rounded-full border border-white/20 flex items-center justify-center text-xs" style="background:#f5ebe0" title="Milk Paraffin Wax (Warm Woody Crack)">🕯️</button>
-        <button type="button" data-coat="nailpolish" class="coat-btn w-6 h-6 rounded-full border border-white/20 flex items-center justify-center text-xs" style="background:#ff9ebb" title="Glossy Nail-Polish Candy Shell (Delicate Crisp Crackle)">💅</button>
-        <button type="button" data-coat="chocolate" class="coat-btn w-6 h-6 rounded-full border border-white/20 flex items-center justify-center text-xs" style="background:#5c3a28" title="Dark Chocolate Magic Shell (Deep Snap)">🍫</button>
-        <button type="button" data-coat="honey" class="coat-btn w-6 h-6 rounded-full border border-white/20 flex items-center justify-center text-xs" style="background:#f6bd60" title="Amber Sugar Glaze (Crisp Glassy Crunch)">🍯</button>
-        <button type="button" data-coat="none" class="coat-btn px-2 h-6 rounded-full border border-white/15 subtle-pill flex items-center justify-center text-[10px] font-semibold" title="Bare Soft Taba Squishy (No Crispy Shell)">Bare</button>
-      </div>
-
-      <!-- Gentle Sound Personality Selector (Cream Pebble / Dewdrop / Lullaby Kalimba) -->
-      <div class="glass-panel rounded-2xl p-1.5 pointer-events-auto flex items-center gap-1" title="Choose Gentle ASMR Sound Texture">
-        <span class="text-[10px] font-semibold px-1.5 hidden sm:inline" style="color: var(--text-secondary);">Tone:</span>
-        <button type="button" data-vibe="velvet" class="vibe-btn active px-2 py-1 rounded-xl text-[11px] font-semibold flex items-center gap-1 transition" title="Ultra-gentle creamy pebble &amp; muted rosewood">
-          <span>☁️</span><span class="hidden sm:inline">Cream Soft</span>
-        </button>
-        <button type="button" data-vibe="dewdrop" class="vibe-btn px-2 py-1 rounded-xl text-[11px] font-semibold flex items-center gap-1 transition" title="Real gentle water droplets &amp; soft gel bubbles">
-          <span>💧</span><span class="hidden sm:inline">Dewdrop</span>
-        </button>
-        <button type="button" data-vibe="lullaby" class="vibe-btn px-2 py-1 rounded-xl text-[11px] font-semibold flex items-center gap-1 transition" title="Soft tactile ASMR + warm bedtime thumb-piano lullaby notes">
-          <span>🎶</span><span class="hidden sm:inline">Lullaby</span>
-        </button>
-      </div>
-
-      <!-- Turntable & Quick Rain Bed Toggle -->
-      <div class="glass-panel rounded-2xl px-2.5 py-1.5 pointer-events-auto flex items-center gap-1.5">
-        <button id="turntableBtn" type="button" class="px-2 py-1 rounded-lg subtle-pill text-[11px] font-semibold transition hover:opacity-85" title="Gentle 360° slow turntable">
-          360° Drift
-        </button>
-        <button id="rainCocoonBtn" type="button" class="px-2 py-1 rounded-lg subtle-pill text-[11px] font-semibold transition hover:opacity-85 flex items-center gap-1" title="Warm bedtime pink-rain cocoon">
-          <span>🌧️</span><span>Slumber Bed</span>
-        </button>
-      </div>
-    </div>
-
     <!-- Calm Onboarding Whisper Pill -->
     <div id="onboardingPill" class="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 pointer-events-none transition-opacity duration-700">
       <div class="glass-panel px-4 py-1.5 rounded-full text-[11px] font-medium flex items-center gap-2 whitespace-nowrap">
@@ -290,6 +231,41 @@
       </div>
     </div>
   </main>
+
+  
+  <!-- Consolidated Control Bar -->
+  <div class="shrink-0 z-20 px-3 sm:px-5 pt-1.5">
+    <div class="glass-panel rounded-2xl p-2 max-w-5xl mx-auto">
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5">
+        <div class="flex items-center gap-1">
+          <span class="text-[10px] font-semibold" style="color:var(--text-secondary)">Touch</span>
+          <button data-mode="squish" class="mode-btn active px-2.5 py-1.5 rounded-xl text-[11px] font-semibold flex items-center gap-1 transition" title="Press to crack & knead">🤲<span class="hidden sm:inline">Press</span></button>
+          <button data-mode="tap" class="mode-btn px-2.5 py-1.5 rounded-xl text-[11px] font-semibold flex items-center gap-1 transition" title="Gentle tapping">💅<span class="hidden sm:inline">Tap</span></button>
+          <button data-mode="slice" class="mode-btn px-2.5 py-1.5 rounded-xl text-[11px] font-semibold flex items-center gap-1 transition" title="Score & crush">🔪<span class="hidden sm:inline">Slice</span></button>
+        </div>
+        <div class="flex items-center gap-1">
+          <span class="text-[10px] font-semibold" style="color:var(--text-secondary)">Coat</span>
+          <button data-coat="paraffin" class="coat-btn active w-7 h-7 rounded-full border border-white/20 flex items-center justify-center text-xs" style="background:#f5ebe0" title="Milk Paraffin Wax">🕯️</button>
+          <button data-coat="nailpolish" class="coat-btn w-7 h-7 rounded-full border border-white/20 flex items-center justify-center text-xs" style="background:#ff9ebb" title="Glossy Nail-Polish Shell">💅</button>
+          <button data-coat="chocolate" class="coat-btn w-7 h-7 rounded-full border border-white/20 flex items-center justify-center text-xs" style="background:#5c3a28" title="Dark Chocolate Shell">🍫</button>
+          <button data-coat="honey" class="coat-btn w-7 h-7 rounded-full border border-white/20 flex items-center justify-center text-xs" style="background:#f6bd60" title="Amber Sugar Glaze">🍯</button>
+          <button data-coat="none" class="coat-btn px-2 h-7 rounded-full border border-white/15 subtle-pill flex items-center justify-center text-[10px] font-semibold" title="Bare Soft Squishy">Bare</button>
+        </div>
+        <div class="flex items-center gap-1">
+          <span class="text-[10px] font-semibold" style="color:var(--text-secondary)">Tone</span>
+          <button data-vibe="velvet" class="vibe-btn active px-2 py-1 rounded-xl text-[11px] font-semibold flex items-center gap-1 transition" title="Creamy soft pebble">☁️<span class="hidden sm:inline">Soft</span></button>
+          <button data-vibe="dewdrop" class="vibe-btn px-2 py-1 rounded-xl text-[11px] font-semibold flex items-center gap-1 transition" title="Water droplets">💧<span class="hidden sm:inline">Dew</span></button>
+          <button data-vibe="lullaby" class="vibe-btn px-2 py-1 rounded-xl text-[11px] font-semibold flex items-center gap-1 transition" title="Thumb-piano lullaby">🎶<span class="hidden sm:inline">Lullaby</span></button>
+        </div>
+        <div class="flex items-center gap-1">
+          <button id="redipBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 text-stone-950 text-[11px] font-bold shadow-sm hover:opacity-95 active:scale-95 transition flex items-center justify-center gap-1"><span>🕯️</span><span>Re-Dip</span></button>
+          <button id="smoothBtn" type="button" class="px-2 py-1 rounded-lg subtle-pill text-[11px] font-semibold hover:opacity-85 active:scale-95 transition">Smooth</button>
+          <button id="turntableBtn" type="button" class="px-2 py-1 rounded-lg subtle-pill text-[11px] font-semibold transition hover:opacity-85">360°</button>
+          <button id="rainCocoonBtn" type="button" class="px-2 py-1 rounded-lg subtle-pill text-[11px] font-semibold transition hover:opacity-85 flex items-center gap-1"><span>🌧️</span><span>Bed</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Bottom 3D Toy Collection Dock -->
   <footer class="shrink-0 z-20 px-3 sm:px-5 pb-2.5 pt-1">
