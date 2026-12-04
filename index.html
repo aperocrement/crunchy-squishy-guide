@@ -94,42 +94,44 @@
 
   <style>
     :root {
-      /* Brand Core: Tri-Color Sugar Gumdrop Studio Palette (Extracted from Reference Photos) */
-      --gummy-red: #d6424e;
+      /* Brand Core: Tri-Color Sugar Gumdrop Studio Palette */
+      --gummy-red: #e04856;
       --gummy-red-deep: #b82f3b;
-      --gummy-red-soft: rgba(214, 66, 78, 0.13);
-      --gummy-yellow: #f4cb42;
-      --gummy-yellow-deep: #b8870b;
-      --gummy-yellow-soft: rgba(244, 203, 66, 0.20);
-      --gummy-green: #9eb846;
-      --gummy-green-deep: #6d8522;
-      --gummy-green-soft: rgba(158, 184, 70, 0.18);
+      --gummy-red-soft: rgba(224, 72, 86, 0.16);
+      --gummy-yellow: #f5cf4c;
+      --gummy-yellow-deep: #9c7106;
+      --gummy-yellow-soft: rgba(245, 207, 76, 0.18);
+      --gummy-green: #a6c24b;
+      --gummy-green-deep: #5f761b;
+      --gummy-green-soft: rgba(166, 194, 75, 0.18);
 
-      /* Default Theme: Sunlit Alabaster Candy Studio (Clean, Editorial, Mobile-First) */
-      --bg-center: #faf8f5;
-      --bg-edge: #eae4dc;
-      --card-bg: rgba(255, 255, 255, 0.86);
-      --card-border: rgba(42, 33, 29, 0.09);
+      /* Default Studio Theme: Deep Espresso-Velvet Showcase (High contrast so light toys & sugar crystals pop!) */
+      --bg-center: #231c2b;
+      --bg-edge: #0e0b13;
+      --card-bg: rgba(31, 25, 40, 0.82);
+      --card-border: rgba(255, 236, 220, 0.13);
+      --text-primary: #f8f3ee;
+      --text-secondary: #b6a79e;
+      --accent: #e04856;
+      --accent-glow: rgba(224, 72, 86, 0.22);
+      --pill-bg: rgba(255, 255, 255, 0.08);
+      --divider-subtle: rgba(255, 255, 255, 0.09);
+      --stage-radial: radial-gradient(circle at 50% 46%, rgba(245, 207, 76, 0.11) 0%, rgba(224, 72, 86, 0.08) 34%, rgba(16, 12, 22, 0.4) 68%, transparent 84%);
+    }
+
+    body.daylight-theme {
+      /* Optional Daylight Studio Mode */
+      --bg-center: #f6f1ea;
+      --bg-edge: #e5ddd2;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-border: rgba(42, 33, 29, 0.10);
       --text-primary: #241d1b;
       --text-secondary: #6e6259;
       --accent: #d6424e;
       --accent-glow: rgba(214, 66, 78, 0.14);
-      --pill-bg: rgba(36, 29, 27, 0.055);
-      --stage-radial: radial-gradient(circle at 50% 44%, rgba(244, 203, 66, 0.14) 0%, rgba(214, 66, 78, 0.06) 38%, rgba(158, 184, 70, 0.06) 64%, transparent 82%);
-    }
-
-    body.night-theme {
-      /* Optional Nighttime Sleep Mode: Warm Candlelight Dusk with Glowing Gummy Accents */
-      --bg-center: #261e2c;
-      --bg-edge: #120e17;
-      --card-bg: rgba(36, 29, 44, 0.80);
-      --card-border: rgba(255, 235, 220, 0.13);
-      --text-primary: #f8f3ee;
-      --text-secondary: #b7a89f;
-      --accent: #e85562;
-      --accent-glow: rgba(232, 85, 98, 0.22);
-      --pill-bg: rgba(255, 255, 255, 0.08);
-      --stage-radial: radial-gradient(circle at 50% 44%, rgba(214, 66, 78, 0.15) 0%, rgba(244, 203, 66, 0.08) 42%, transparent 78%);
+      --pill-bg: rgba(36, 29, 27, 0.06);
+      --divider-subtle: rgba(36, 29, 27, 0.08);
+      --stage-radial: radial-gradient(circle at 50% 46%, rgba(244, 203, 66, 0.16) 0%, rgba(214, 66, 78, 0.07) 40%, transparent 80%);
     }
 
     * {
@@ -178,11 +180,11 @@
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--card-border);
-      box-shadow: 0 12px 32px -12px rgba(52, 36, 26, 0.11);
+      box-shadow: 0 16px 40px -14px rgba(0, 0, 0, 0.52);
     }
 
-    body.night-theme .glass-panel {
-      box-shadow: 0 16px 40px -14px rgba(0, 0, 0, 0.48);
+    body.daylight-theme .glass-panel {
+      box-shadow: 0 12px 32px -12px rgba(52, 36, 26, 0.12);
     }
 
     .subtle-pill {
@@ -296,12 +298,12 @@
     <header class="shrink-0 z-20 px-3 sm:px-6 pt-2.5 pb-1.5 flex items-center justify-between gap-2 max-w-7xl w-full mx-auto">
       <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
         <a href="#top" class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl gummy-tri-gradient flex items-center justify-center text-white shadow-md shrink-0 transition hover:scale-105" style="text-decoration:none" aria-label="Crunchy Squishy Home">
-          <span class="text-lg sm:text-xl leading-none drop-shadow-sm" id="brandLogoEmoji">🍬</span>
+          <span class="text-lg sm:text-xl leading-none drop-shadow-sm" id="brandLogoEmoji">🥟</span>
         </a>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base font-extrabold tracking-tight truncate">Crunchy Squishy</h1>
-            <span class="hidden md:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold tracking-wide" style="background: var(--gummy-yellow-soft); color: var(--gummy-yellow-deep);">
+            <span class="hidden md:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold tracking-wide" style="background: var(--gummy-yellow-soft); color: var(--gummy-yellow);">
               <span class="w-1.5 h-1.5 rounded-full" style="background: var(--gummy-red);"></span>
               <span class="w-1.5 h-1.5 rounded-full" style="background: var(--gummy-yellow);"></span>
               <span class="w-1.5 h-1.5 rounded-full" style="background: var(--gummy-green);"></span>
@@ -316,7 +318,7 @@
 
       <!-- Desktop Center Nav -->
       <nav class="hidden xl:flex items-center gap-1 glass-panel px-2 py-1 rounded-2xl text-xs font-semibold" aria-label="Primary Navigation">
-        <a href="#studioSection" class="px-3 py-1 rounded-xl hover:opacity-80 transition" style="text-decoration:none">🍬 3D Studio</a>
+        <a href="#studioSection" class="px-3 py-1 rounded-xl hover:opacity-80 transition" style="text-decoration:none">🥟 3D Studio</a>
         <a href="#buy" class="px-3 py-1 rounded-xl hover:opacity-80 transition" style="text-decoration:none">🛍️ Where to Buy</a>
         <a href="#guides" class="px-3 py-1 rounded-xl hover:opacity-80 transition" style="text-decoration:none">📖 2026 Guide &amp; DIY</a>
         <a href="#faq" class="px-3 py-1 rounded-xl hover:opacity-80 transition" style="text-decoration:none">❓ Safety FAQ</a>
@@ -358,7 +360,7 @@
         </button>
 
         <button id="themeBtn" type="button" class="glass-panel p-2 rounded-xl transition hover:scale-[1.03]" aria-label="Switch Sunlit Candy Studio or Night Mode" title="Toggle Sunlit Studio / Night Sleep Mode">
-          <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
+          <i id="themeIcon" data-lucide="sun" class="w-4 h-4"></i>
         </button>
       </div>
     </header>
@@ -375,18 +377,18 @@
           <div class="glass-panel rounded-2xl px-3 py-2 sm:px-3.5 sm:py-2.5 pointer-events-auto">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
-                <span id="hudToyEmoji" class="text-lg sm:text-xl shrink-0">🍬</span>
+                <span id="hudToyEmoji" class="text-lg sm:text-xl shrink-0">🥟</span>
                 <div class="min-w-0">
-                  <h2 id="hudToyName" class="text-xs sm:text-sm font-extrabold leading-tight truncate">Sugar-Sanded Gumdrops</h2>
+                  <h2 id="hudToyName" class="text-xs sm:text-sm font-extrabold leading-tight truncate">Steamed Soup Dumpling</h2>
                   <p id="hudToyDesc" class="hidden sm:block text-[11px] truncate mt-0.5" style="color: var(--text-secondary);">
-                    Ruby • Yuzu • Kiwi Pectin Trio + Sugar Crystals
+                    Paraffin Wax Coat • Slow-Rise Dough &amp; Broth
                   </p>
                 </div>
               </div>
 
               <!-- Mobile compact % readout inline -->
               <div class="flex sm:hidden items-center gap-1.5 shrink-0">
-                <span id="hudMobileCoatPct" class="text-[11px] font-mono font-extrabold px-2 py-0.5 rounded-full" style="background: var(--gummy-yellow-soft); color: var(--gummy-yellow-deep);">Pure Gel</span>
+                <span id="hudMobileCoatPct" class="text-[11px] font-mono font-extrabold px-2 py-0.5 rounded-full" style="background: var(--gummy-yellow-soft); color: var(--gummy-yellow);">100%</span>
                 <button id="mobileDiyToggleBtn" type="button" class="px-2 py-1 rounded-xl text-[11px] font-bold text-white flex items-center gap-1 shadow-sm" style="background: var(--gummy-green-deep);">
                   <span>✨</span><span>DIY</span>
                 </button>
@@ -394,7 +396,7 @@
             </div>
 
             <!-- Signature Tri-Color Gumdrop Variant Bar (Visible when Sugar Gumdrop is active!) -->
-            <div id="gumdropFlavorBar" class="mt-2 pt-1.5 border-t border-black/5 dark:border-white/10 flex items-center justify-between gap-1">
+            <div id="gumdropFlavorBar" class="mt-2 pt-1.5 border-t border-white/10 hidden items-center justify-between gap-1">
               <button type="button" data-gummy-var="trio" class="gummy-var-btn active flex-1 py-1 px-1.5 rounded-xl subtle-pill text-[11px] font-bold flex items-center justify-center gap-1 transition" title="3-Stack Pinched Gumdrops (Ruby + Yuzu + Kiwi)">
                 <span>🍡</span><span>3-Stack</span>
               </button>
@@ -410,10 +412,10 @@
             </div>
 
             <!-- Crispy Shell Integrity Meter (Full view on sm+, ultra-thin bar on mobile) -->
-            <div class="mt-2 pt-1.5 border-t border-black/5 hidden sm:block">
+            <div class="mt-2 pt-1.5 border-t border-white/10 hidden sm:block">
               <div class="flex items-center justify-between text-[11px] font-medium mb-1">
-                <span id="hudCoatName" style="color: var(--text-secondary);">Coarse Sugar Sanding</span>
-                <span id="hudCoatPct" class="font-mono font-extrabold" style="color: var(--gummy-red);">Pure Soft</span>
+                <span id="hudCoatName" style="color: var(--text-secondary);">Milk Paraffin Wax</span>
+                <span id="hudCoatPct" class="font-mono font-extrabold" style="color: var(--gummy-red);">100%</span>
               </div>
               <div class="w-full h-1.5 rounded-full subtle-pill overflow-hidden">
                 <div id="hudCoatBar" class="h-full gummy-tri-bar transition-all duration-300" style="width: 100%"></div>
@@ -421,7 +423,7 @@
             </div>
 
             <!-- Micro Stats & Direct Match Shop Jump -->
-            <div class="mt-1.5 pt-1.5 border-t border-black/5 flex items-center justify-between gap-2 text-[11px]">
+            <div class="mt-1.5 pt-1.5 border-t border-white/10 flex items-center justify-between gap-2 text-[11px]">
               <span class="font-medium" style="color: var(--text-secondary);">
                 Squishes: <strong id="hudCrackCounter" class="font-mono" style="color: var(--text-primary);">0</strong>
               </span>
@@ -450,8 +452,8 @@
           </div>
           <!-- Topping Crystals -->
           <div class="flex flex-wrap items-center gap-1">
-            <button type="button" data-topping="none" class="topping-btn px-2 py-1 rounded-lg subtle-pill text-[10px] font-semibold transition">Clean</button>
-            <button type="button" data-topping="sugar" class="topping-btn active px-2 py-1 rounded-lg subtle-pill text-[10px] font-semibold transition" title="Coarse Sparkling Sugar Gumdrop Crystals">✨Sugar</button>
+            <button type="button" data-topping="none" class="topping-btn active px-2 py-1 rounded-lg subtle-pill text-[10px] font-semibold transition">Clean</button>
+            <button type="button" data-topping="sugar" class="topping-btn px-2 py-1 rounded-lg subtle-pill text-[10px] font-semibold transition" title="Coarse Sparkling Sugar Gumdrop Crystals">✨Sugar</button>
             <button type="button" data-topping="sprinkles" class="topping-btn px-2 py-1 rounded-lg subtle-pill text-[10px] font-semibold transition" title="Tri-Color Gummy Confetti">🌈Candy</button>
             <button type="button" data-topping="ice" class="topping-btn px-2 py-1 rounded-lg subtle-pill text-[10px] font-semibold transition" title="Crushed Ice Shards">❄️Ice</button>
           </div>
@@ -459,11 +461,11 @@
           <div class="flex items-center justify-between gap-1.5 pt-0.5">
             <span class="text-[10px] font-semibold" style="color: var(--text-secondary);">Tint</span>
             <div class="flex items-center gap-1.5">
-              <button type="button" data-tint="natural" class="tint-swatch active w-4 h-4 rounded-full border border-black/15 transition" style="background:linear-gradient(135deg,#d6424e,#f4cb42,#9eb846)" title="Original Tri-Color / Natural" aria-label="Natural Dough Tint"></button>
-              <button type="button" data-tint="sakura" class="tint-swatch w-4 h-4 rounded-full border border-black/15 transition" style="background:#e25563" title="Ruby Berry Tint" aria-label="Ruby Berry Tint"></button>
-              <button type="button" data-tint="peach" class="tint-swatch w-4 h-4 rounded-full border border-black/15 transition" style="background:#f4cb42" title="Sunlit Yuzu Lemon Tint" aria-label="Yuzu Lemon Tint"></button>
-              <button type="button" data-tint="matcha" class="tint-swatch w-4 h-4 rounded-full border border-black/15 transition" style="background:#9eb846" title="Muscat Kiwi Green Tint" aria-label="Muscat Kiwi Tint"></button>
-              <button type="button" data-tint="lavender" class="tint-swatch w-4 h-4 rounded-full border border-black/15 transition" style="background:#cdb4db" title="Grape Jelly Tint" aria-label="Grape Lavender Tint"></button>
+              <button type="button" data-tint="natural" class="tint-swatch active w-4 h-4 rounded-full border border-white/20 transition" style="background:linear-gradient(135deg,#d6424e,#f4cb42,#9eb846)" title="Original Tri-Color / Natural" aria-label="Natural Dough Tint"></button>
+              <button type="button" data-tint="sakura" class="tint-swatch w-4 h-4 rounded-full border border-white/20 transition" style="background:#e25563" title="Ruby Berry Tint" aria-label="Ruby Berry Tint"></button>
+              <button type="button" data-tint="peach" class="tint-swatch w-4 h-4 rounded-full border border-white/20 transition" style="background:#f4cb42" title="Sunlit Yuzu Lemon Tint" aria-label="Yuzu Lemon Tint"></button>
+              <button type="button" data-tint="matcha" class="tint-swatch w-4 h-4 rounded-full border border-white/20 transition" style="background:#9eb846" title="Muscat Kiwi Green Tint" aria-label="Muscat Kiwi Tint"></button>
+              <button type="button" data-tint="lavender" class="tint-swatch w-4 h-4 rounded-full border border-white/20 transition" style="background:#cdb4db" title="Grape Jelly Tint" aria-label="Grape Lavender Tint"></button>
             </div>
           </div>
         </div>
@@ -474,7 +476,7 @@
       <div id="onboardingPill" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-10 pointer-events-none transition-opacity duration-700 max-w-[92vw]">
         <div class="glass-panel px-3.5 py-1.5 rounded-full text-[11px] font-semibold flex items-center gap-2 truncate">
           <span class="inline-block w-2 h-2 rounded-full animate-pulse shrink-0" style="background: var(--gummy-red);"></span>
-          <span class="truncate">Pinch &amp; drag to hear fizzy sugar crunch • Swipe below to shop</span>
+          <span class="truncate">Press &amp; drag to crack wax &amp; squish • Swipe below to shop</span>
         </div>
       </div>
     </main>
@@ -491,31 +493,31 @@
             <button type="button" data-mode="slice" class="mode-btn px-2.5 py-1.5 rounded-xl text-[11px] font-semibold flex items-center gap-1 transition" title="Score & crush">🔪<span>Slice</span></button>
           </div>
 
-          <div class="h-4 w-px bg-black/10 shrink-0"></div>
+          <div class="h-4 w-px bg-white/10 shrink-0"></div>
 
           <!-- Crispy Shell Coat (Includes Bare Sugar Gummy + Hard Wax Coats) -->
           <div class="flex items-center gap-1 shrink-0">
             <span class="text-[10px] font-bold hidden sm:inline" style="color:var(--text-secondary)">Coat</span>
-            <button type="button" data-coat="none" class="coat-btn active px-2.5 h-7 rounded-full border border-black/10 subtle-pill flex items-center justify-center text-[10px] font-bold transition" title="Pure Chewy Gummy / Bare Taba Core">Bare</button>
-            <button type="button" data-coat="sugar" class="coat-btn w-7 h-7 rounded-full border border-black/15 flex items-center justify-center text-xs transition" style="background:linear-gradient(135deg,#ffffff,#fff5cc)" title="Hard Candied Tanghulu Sugar Glaze">🧊</button>
-            <button type="button" data-coat="paraffin" class="coat-btn w-7 h-7 rounded-full border border-black/15 flex items-center justify-center text-xs transition" style="background:#f5ebe0" title="Milk Paraffin Wax">🕯️</button>
-            <button type="button" data-coat="nailpolish" class="coat-btn w-7 h-7 rounded-full border border-black/15 flex items-center justify-center text-xs transition" style="background:#ff9ebb" title="Berry Nail-Polish Shell">💅</button>
-            <button type="button" data-coat="honey" class="coat-btn w-7 h-7 rounded-full border border-black/15 flex items-center justify-center text-xs transition" style="background:#f4cb42" title="Yuzu Honey Sugar Glaze">🍯</button>
-            <button type="button" data-coat="chocolate" class="coat-btn w-7 h-7 rounded-full border border-black/15 flex items-center justify-center text-xs transition" style="background:#5c3a28" title="Dark Chocolate Shell">🍫</button>
+            <button type="button" data-coat="none" class="coat-btn px-2.5 h-7 rounded-full border border-white/15 subtle-pill flex items-center justify-center text-[10px] font-bold transition" title="Pure Chewy Gummy / Bare Taba Core">Bare</button>
+            <button type="button" data-coat="sugar" class="coat-btn w-7 h-7 rounded-full border border-white/20 flex items-center justify-center text-xs transition" style="background:linear-gradient(135deg,#ffffff,#fff5cc)" title="Hard Candied Tanghulu Sugar Glaze">🧊</button>
+            <button type="button" data-coat="paraffin" class="coat-btn active w-7 h-7 rounded-full border border-white/20 flex items-center justify-center text-xs transition" style="background:#f5ebe0" title="Milk Paraffin Wax">🕯️</button>
+            <button type="button" data-coat="nailpolish" class="coat-btn w-7 h-7 rounded-full border border-white/20 flex items-center justify-center text-xs transition" style="background:#ff9ebb" title="Berry Nail-Polish Shell">💅</button>
+            <button type="button" data-coat="honey" class="coat-btn w-7 h-7 rounded-full border border-white/20 flex items-center justify-center text-xs transition" style="background:#f4cb42" title="Yuzu Honey Sugar Glaze">🍯</button>
+            <button type="button" data-coat="chocolate" class="coat-btn w-7 h-7 rounded-full border border-white/20 flex items-center justify-center text-xs transition" style="background:#5c3a28" title="Dark Chocolate Shell">🍫</button>
           </div>
 
-          <div class="h-4 w-px bg-black/10 shrink-0"></div>
+          <div class="h-4 w-px bg-white/10 shrink-0"></div>
 
           <!-- Acoustic Vibe -->
           <div class="flex items-center gap-1 shrink-0">
             <span class="text-[10px] font-bold hidden sm:inline" style="color:var(--text-secondary)">Tone</span>
-            <button type="button" data-vibe="crisp" class="vibe-btn active px-2.5 py-1.5 rounded-xl text-[11px] font-semibold flex items-center gap-1 transition" title="Crisp Sugar Sand & Wax Snap">⚡<span>Crisp</span></button>
-            <button type="button" data-vibe="velvet" class="vibe-btn px-2 py-1.5 rounded-xl text-[11px] font-semibold flex items-center gap-1 transition" title="Creamy soft bedtime pebble">☁️<span>Soft</span></button>
+            <button type="button" data-vibe="velvet" class="vibe-btn active px-2.5 py-1.5 rounded-xl text-[11px] font-semibold flex items-center gap-1 transition" title="Gentle velvet bedtime ASMR">☁️<span>Soft</span></button>
+            <button type="button" data-vibe="crisp" class="vibe-btn px-2 py-1.5 rounded-xl text-[11px] font-semibold flex items-center gap-1 transition" title="Detailed sugar & wax texture">⚡<span>Crisp</span></button>
             <button type="button" data-vibe="dewdrop" class="vibe-btn px-2 py-1.5 rounded-xl text-[11px] font-semibold flex items-center gap-1 transition" title="Water droplets & jelly">💧<span>Dew</span></button>
             <button type="button" data-vibe="lullaby" class="vibe-btn px-2 py-1.5 rounded-xl text-[11px] font-semibold flex items-center gap-1 transition" title="Kalimba sleep lullaby">🎶<span>Lullaby</span></button>
           </div>
 
-          <div class="h-4 w-px bg-black/10 shrink-0"></div>
+          <div class="h-4 w-px bg-white/10 shrink-0"></div>
 
           <!-- Studio Reset & Turntable -->
           <div class="flex items-center gap-1 shrink-0">
@@ -528,25 +530,14 @@
       </div>
     </div>
 
-    <!-- Bottom 3D Toy Collection Dock (Sugar Gumdrop #1 Hero + All 6 Classic Squishies) -->
+    <!-- Bottom 3D Toy Collection Dock (1: Soup Dumpling Default, 2: Cultured Butter, 3: Sugar Gumdrop + Classic Squishies) -->
     <div class="shrink-0 z-20 px-2.5 sm:px-6 pb-2 pt-1">
       <div class="glass-panel rounded-2xl p-1.5 max-w-5xl mx-auto">
         <div class="toy-scroll flex items-center gap-1.5 overflow-x-auto pb-0.5">
-          <button type="button" data-toy="gumdrop" class="toy-item active shrink-0 flex items-center gap-2 px-3 py-2 rounded-xl border border-transparent text-left">
-            <span class="text-2xl">🍬</span>
-            <div>
-              <div class="text-xs font-extrabold leading-tight flex items-center gap-1">
-                <span>Sugar Gumdrop</span>
-                <span class="px-1.5 py-0.2 rounded text-[9px] font-extrabold text-white" style="background:var(--gummy-red)">NEW</span>
-              </div>
-              <div class="text-[10px]" style="color: var(--text-secondary);">Ruby • Yuzu • Kiwi</div>
-            </div>
-          </button>
-
-          <button type="button" data-toy="dumpling" class="toy-item shrink-0 flex items-center gap-2 px-3 py-2 rounded-xl border border-transparent text-left">
+          <button type="button" data-toy="dumpling" class="toy-item active shrink-0 flex items-center gap-2 px-3 py-2 rounded-xl border border-transparent text-left">
             <span class="text-2xl">🥟</span>
             <div>
-              <div class="text-xs font-bold leading-tight">Soup Dumpling</div>
+              <div class="text-xs font-extrabold leading-tight">Soup Dumpling</div>
               <div class="text-[10px]" style="color: var(--text-secondary);">Wax + Juicy Dough</div>
             </div>
           </button>
@@ -556,6 +547,17 @@
             <div>
               <div class="text-xs font-bold leading-tight">Cultured Butter</div>
               <div class="text-[10px]" style="color: var(--text-secondary);">Velvet Dent Memory</div>
+            </div>
+          </button>
+
+          <button type="button" data-toy="gumdrop" class="toy-item shrink-0 flex items-center gap-2 px-3 py-2 rounded-xl border border-transparent text-left">
+            <span class="text-2xl">🍬</span>
+            <div>
+              <div class="text-xs font-extrabold leading-tight flex items-center gap-1">
+                <span>Sugar Gumdrop</span>
+                <span class="px-1.5 py-0.2 rounded text-[9px] font-extrabold text-white" style="background:var(--gummy-red)">NEW</span>
+              </div>
+              <div class="text-[10px]" style="color: var(--text-secondary);">Ruby • Yuzu • Kiwi</div>
             </div>
           </button>
 
@@ -861,7 +863,7 @@
   <!-- ===================================================================== -->
   <div id="audioLabModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-3 sm:p-5">
     <div class="glass-panel w-full max-w-xl rounded-3xl p-4 sm:p-6 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-start justify-between gap-3 pb-3 border-b border-black/10">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-white/10">
         <div>
           <h3 class="text-base sm:text-lg font-extrabold">ASMR Sound Lab &amp; Custom Foley Studio</h3>
           <p id="modalEngineSummary" class="text-xs mt-0.5" style="color: var(--text-secondary);">
@@ -885,9 +887,9 @@
         <div class="p-3 rounded-2xl subtle-pill">
           <div class="flex justify-between text-xs font-semibold mb-1.5">
             <span>Crisp ↔ Velvet</span>
-            <span id="warmthCutoffLabel" class="font-mono font-bold" style="color: var(--gummy-red);">5.0 kHz</span>
+            <span id="warmthCutoffLabel" class="font-mono font-bold" style="color: var(--gummy-yellow);">2.1 kHz</span>
           </div>
-          <input id="warmthCutoffSlider" type="range" min="900" max="6000" step="100" value="5000" class="w-full" />
+          <input id="warmthCutoffSlider" type="range" min="900" max="4800" step="100" value="2100" class="w-full" />
         </div>
 
         <div class="p-3 rounded-2xl subtle-pill">
@@ -942,7 +944,7 @@
   <!-- ===================================================================== -->
   <div id="shareModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-3 sm:p-5">
     <div class="glass-panel w-full max-w-md rounded-3xl p-4 sm:p-6">
-      <div class="flex items-center justify-between pb-3 border-b border-black/10">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
         <div>
           <h3 class="text-base font-extrabold">Share Your Squishy Creation</h3>
           <p class="text-xs mt-0.5" style="color: var(--text-secondary);">Save a studio Polaroid card for TikTok / Xiaohongshu / Pinterest or copy your recipe URL.</p>
@@ -953,7 +955,7 @@
       </div>
 
       <div class="mt-4 flex justify-center">
-        <canvas id="shareCardCanvas" width="600" height="720" class="w-full max-w-[265px] h-auto rounded-2xl shadow-xl border border-black/10"></canvas>
+        <canvas id="shareCardCanvas" width="600" height="720" class="w-full max-w-[265px] h-auto rounded-2xl shadow-xl border border-white/15"></canvas>
       </div>
 
       <div class="mt-4 grid grid-cols-2 gap-2.5">
@@ -961,7 +963,7 @@
           <i data-lucide="download" class="w-4 h-4"></i>
           <span>Save PNG Card</span>
         </button>
-        <button id="copyRecipeLinkBtn" type="button" class="py-2.5 px-3 rounded-xl subtle-pill text-xs font-bold flex items-center justify-center gap-1.5 hover:opacity-90 transition border border-black/10">
+        <button id="copyRecipeLinkBtn" type="button" class="py-2.5 px-3 rounded-xl subtle-pill text-xs font-bold flex items-center justify-center gap-1.5 hover:opacity-90 transition border border-white/15">
           <i data-lucide="link" class="w-4 h-4"></i>
           <span>Copy Recipe URL</span>
         </button>
@@ -974,7 +976,7 @@
   <!-- ===================================================================== -->
   <div id="legalModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-3 sm:p-5">
     <div class="glass-panel w-full max-w-2xl rounded-3xl p-5 sm:p-7 max-h-[88vh] overflow-y-auto">
-      <div class="flex items-center justify-between gap-3 pb-3 border-b border-black/10">
+      <div class="flex items-center justify-between gap-3 pb-3 border-b border-white/10">
         <div class="flex flex-wrap items-center gap-1.5">
           <button type="button" data-legal-tab="about" class="legal-tab-btn active px-3 py-1.5 rounded-xl subtle-pill text-xs font-bold">About Us</button>
           <button type="button" data-legal-tab="privacy" class="legal-tab-btn px-3 py-1.5 rounded-xl subtle-pill text-xs font-bold">Privacy &amp; Cookies</button>
@@ -1096,19 +1098,6 @@
         url: 'https://www.walmart.com/ip/Mega-Treasure-Edition-Glitter-Dumpling-Squishy-Jumbo-Squeeze-Toy-Treasure-Edition-Popping-Beads-Soft-Bao-Bun-Fidget-Toy-Collectible-Toys-Gift-Birthday-and-Holiday-Surprise/21271821823?classType=REGULAR'
       },
       {
-        id: 'qadronumi-seal-dumpling',
-        category: 'dumpling',
-        toyMatch: 'dumpling',
-        coatMatch: 'paraffin',
-        emoji: '🥟',
-        store: 'QadroNumi',
-        badge: 'Collector Kawaii',
-        name: 'Seal Dumpling Crunchy Squishy',
-        textureNote: 'Artisan sculpted seal bun • Crisp tactile crunch filling',
-        price: '$16.80',
-        url: 'https://qadronumi.com/products/seal-dumpling-crunchy-squishy'
-      },
-      {
         id: 'fluffy-rose-dumpling',
         category: 'dumpling',
         toyMatch: 'dumpling',
@@ -1122,30 +1111,17 @@
         url: 'https://fluffykawaiistore.com/products/rose-petal-dumpling-crystal-squishy/'
       },
       {
-        id: 'sensory-mystery-dumpling',
-        category: 'dumpling',
-        toyMatch: 'dumpling',
-        coatMatch: 'honey',
-        emoji: '🥟',
-        store: 'Sensory & Squish Toys',
-        badge: 'Blind Steamer',
-        name: 'Wrapped Mystery Crunchy Holiday Dumpling',
-        textureNote: 'Surprise wrapped crunchy filling • Giftable sensory pack',
-        price: '$11.99',
-        url: 'https://www.sensoryandsquishtoys.com/products/wrapped-mystery-crunchy-christmas-dumpling-12-pk-d001'
-      },
-      {
-        id: 'etsy-rainbow-butter',
+        id: 'target-sunny-butter',
         category: 'butter-cheese',
         toyMatch: 'butter',
         coatMatch: 'honey',
         emoji: '🧈',
-        store: 'Etsy',
-        badge: 'Handmade Crunch',
-        name: 'Rainbow Crunchy Butter Squishy Toy',
-        textureNote: 'Blocky crunchy core • Pastel rainbow butter stick shape',
-        price: '$10.00',
-        url: 'https://www.etsy.com/listing/4624330131/rainbow-crunchy-butter-squishy-toy'
+        store: 'Target',
+        badge: 'Top Value',
+        name: 'Sunny Days Squeezy Butter',
+        textureNote: 'Soft butter stick • Squeezy sensory fidget',
+        price: '$5.99',
+        url: 'https://www.target.com/p/sunny-days-squeezy-butter/-/A-94757100'
       },
       {
         id: 'tiktok-butter-squishy',
@@ -1161,30 +1137,17 @@
         url: 'https://shop.tiktok.com/us/pdp/butter-squishy-fidget-toy-ultra-realistic-bpa-free-portable/1732565691361563414'
       },
       {
-        id: 'etsy-cheese-crunchy',
+        id: 'qadronumi-crunchy-cheese',
         category: 'butter-cheese',
         toyMatch: 'cheese',
         coatMatch: 'honey',
         emoji: '🧀',
-        store: 'Etsy',
-        badge: 'Textured Wedge',
-        name: 'Cute Cheese-Shaped Crunchy Squishy Fidget',
-        textureNote: 'Swiss-cheese wedge design • Crisp granular squeeze',
-        price: 'Check listing',
-        url: 'https://www.etsy.com/listing/4611021553/cute-cheese-shaped-crunchy-squishy'
-      },
-      {
-        id: 'etsy-butter-cheese-duo',
-        category: 'butter-cheese',
-        toyMatch: 'cheese',
-        coatMatch: 'paraffin',
-        emoji: '🧀',
-        store: 'Etsy',
-        badge: 'Stocking Stuffer',
-        name: 'Crunchy Food Squishy (Butter & Cheese Styles)',
-        textureNote: 'Compact foodie sensory squeeze • Crisp interior beads',
-        price: '$8.36',
-        url: 'https://www.etsy.com/listing/4625205628/crunchy-squishy-toy-cute-food-squishy'
+        store: 'QadroNumi',
+        badge: 'Bead Crunch',
+        name: 'Crunchy Cheese Squishy',
+        textureNote: 'Bead-filled cheese wedge • Crisp granular squeeze',
+        price: '$18.80',
+        url: 'https://qadronumi.com/products/crunchy-cheese-squishy'
       },
       {
         id: 'walmart-soap-blue',
@@ -1222,7 +1185,7 @@
         badge: 'Block Crunch',
         name: 'Building Block Soap Bar Crunchy Fidget',
         textureNote: 'Packed with micro-blocks for sharp ASMR cube clicks',
-        price: '$8.77',
+        price: '$9.35',
         url: 'https://www.etsy.com/listing/4614962708/building-block-soap-squishy-toy-soft'
       },
       {
@@ -1250,19 +1213,6 @@
         textureNote: 'Blush-pink silicone peach • Creamy textured squish',
         price: 'Handmade listing',
         url: 'https://www.etsy.com/listing/4402063617/peach-crochet-taba-squishy-handmade'
-      },
-      {
-        id: 'etsy-diy-wax-kit',
-        category: 'diy',
-        toyMatch: 'wakppu',
-        coatMatch: 'paraffin',
-        emoji: '🧪',
-        store: 'Etsy',
-        badge: 'DIY Wax Crack',
-        name: 'DIY Wax Squishy Kit — Make Your Own Crunchy ASMR Toy',
-        textureNote: 'Pour & crack real wax shells at home • TikTok craft kit',
-        price: 'Options from $12.50',
-        url: 'https://www.etsy.com/listing/4482360732/diy-wax-squishy-kit-asmr-crunchy-toy'
       },
       {
         id: 'walmart-diy-taba-kit',
@@ -1577,24 +1527,24 @@
     };
 
     const state = {
-      activeToy: 'gumdrop',   // Opens directly on the signature Tri-Color Sugar Gumdrops!
+      activeToy: 'dumpling',  // Opens directly on Steamed Soup Dumpling with Milk Paraffin Wax!
       gummyVariant: 'trio',   // 'trio' (Red+Yellow+Green 3-stack) | 'ruby' | 'yuzu' | 'kiwi'
       touchMode: 'squish',
-      coatStyle: 'none',
-      topping: 'sugar',       // Coarse sparkling white sugar crystals active on Gumdrops!
+      coatStyle: 'paraffin',
+      topping: 'none',
       coreTint: 'natural',
-      soundVibe: 'crisp',
-      shellIntegrity: 0,
+      soundVibe: 'velvet',    // Default to Whisper-Gentle Velvet ASMR!
+      shellIntegrity: 100,
       cracksCount: 0,
       peelCelebrated: false,
-      nightTheme: false,      // Default is Sunlit Candy Studio (matching the 3 photos!)
+      daylightTheme: false,   // Default is High-Contrast Dark Velvet Showcase!
       mobileDiyOpen: false,
       turntable: false,
       sleepAuto: false,
       muted: false,
       speakerBoost: true,
-      masterGain: 1.00,
-      silkCutoffHz: 5000,
+      masterGain: 0.90,
+      silkCutoffHz: 2100,
       rainLevel: 0.0,
       sleepTimerTotalSec: 0,
       sleepTimerRemainSec: 0,
@@ -1782,17 +1732,17 @@
         const dur = decoded.duration;
         item.roles.forEach((role) => {
           if (role === 'crackSlices') {
-            // Slice real 0.69s card-fan recording into 4 organic crisp shell-crack segments!
-            [0.0, 0.14, 0.28, 0.42].forEach((offset) => {
+            // Pillow-cushioned 22ms cosine fade-in removes any sharp transient slap!
+            [0.02, 0.15, 0.29, 0.43].forEach((offset) => {
               if (offset + 0.16 < dur) {
-                const sl = this.extractSmoothSlice(decoded, offset, 0.24, 5, 0.38, 0.72);
+                const sl = this.extractSmoothSlice(decoded, offset, 0.24, 22, 0.48, 0.46);
                 if (sl) this.realPools.crack.push(sl);
               }
             });
           } else if (role === 'glazeSlices') {
-            [0.0, 0.16, 0.32].forEach((offset) => {
+            [0.02, 0.17, 0.33].forEach((offset) => {
               if (offset + 0.14 < dur) {
-                const sl = this.extractSmoothSlice(decoded, offset, 0.20, 5, 0.42, 0.66);
+                const sl = this.extractSmoothSlice(decoded, offset, 0.20, 22, 0.50, 0.42);
                 if (sl) {
                   this.realPools.glaze.push(sl);
                   this.realPools.dew.push(sl);
@@ -1800,14 +1750,13 @@
               }
             });
           } else if (role === 'drag') {
-            // Short 115ms gentle real granular brush slices for finger dragging!
-            const sl1 = this.extractSmoothSlice(decoded, 0.02, Math.min(0.13, dur * 0.6), 12, 0.45, 0.52);
+            const sl1 = this.extractSmoothSlice(decoded, 0.03, Math.min(0.15, dur * 0.65), 28, 0.52, 0.34);
             if (sl1) this.realPools.drag.push(sl1);
           } else if (role === 'tap') {
-            const sl = this.extractSmoothSlice(decoded, 0.0, Math.min(0.12, dur), 3, 0.45, 0.68);
+            const sl = this.extractSmoothSlice(decoded, 0.004, Math.min(0.11, dur), 14, 0.52, 0.44);
             if (sl) this.realPools.tap.push(sl);
           } else {
-            const sl = this.extractSmoothSlice(decoded, 0.0, Math.min(0.42, dur), 7, 0.36, 0.74);
+            const sl = this.extractSmoothSlice(decoded, 0.015, Math.min(0.42, dur), 26, 0.48, 0.48);
             if (sl && this.realPools[role]) {
               this.realPools[role].push(sl);
             }
@@ -1834,30 +1783,64 @@
         return true;
       }
 
+      createDarkVelvetReverbIR(durationSec = 0.78) {
+        const sr = this.ctx.sampleRate;
+        const len = Math.floor(sr * durationSec);
+        const ir = this.ctx.createBuffer(2, len, sr);
+        for (let ch = 0; ch < 2; ch++) {
+          const d = ir.getChannelData(ch);
+          let lp1 = 0, lp2 = 0;
+          for (let i = 0; i < len; i++) {
+            const t = i / len;
+            const bloom = Math.min(1.0, i / (sr * 0.022));
+            const dec = Math.pow(1.0 - t, 3.4);
+            const raw = (Math.random() * 2 - 1) * bloom * dec;
+            lp1 += 0.08 * (raw - lp1);
+            lp2 += 0.08 * (lp1 - lp2);
+            d[i] = lp2 * 1.35;
+          }
+        }
+        return ir;
+      }
+
       setupMasteringChain() {
         const ctx = this.ctx;
 
         this.hpFilter = ctx.createBiquadFilter();
         this.hpFilter.type = 'highpass';
-        this.hpFilter.frequency.value = 90;
-        this.hpFilter.Q.value = 0.707;
+        this.hpFilter.frequency.value = 85;
+        this.hpFilter.Q.value = 0.65;
 
-        // Gentle close-mic warmth (never booming or clipping)
         this.warmBodyEq = ctx.createBiquadFilter();
         this.warmBodyEq.type = 'peaking';
-        this.warmBodyEq.frequency.value = 250;
-        this.warmBodyEq.Q.value = 0.7;
+        this.warmBodyEq.frequency.value = 240;
+        this.warmBodyEq.Q.value = 0.65;
 
-        // Smooth ear-comfort dip at 3.2 kHz so real samples sound velvety, never harsh
+        // Deep ear-comfort scoop at 3.0 kHz removes all sharp edges
         this.harshCutEq = ctx.createBiquadFilter();
         this.harshCutEq.type = 'peaking';
-        this.harshCutEq.frequency.value = 3200;
-        this.harshCutEq.Q.value = 1.0;
-        this.harshCutEq.gain.value = -3.0;
+        this.harshCutEq.frequency.value = 3000;
+        this.harshCutEq.Q.value = 0.95;
+        this.harshCutEq.gain.value = -6.0;
 
+        // Dual-stage butter-smooth silk low-pass
         this.silkLowpass = ctx.createBiquadFilter();
         this.silkLowpass.type = 'lowpass';
-        this.silkLowpass.Q.value = 0.55;
+        this.silkLowpass.Q.value = 0.45;
+
+        this.silkLowpass2 = ctx.createBiquadFilter();
+        this.silkLowpass2.type = 'lowpass';
+        this.silkLowpass2.Q.value = 0.45;
+
+        // Soft dark-velvet bedroom air cushion
+        this.convolver = ctx.createConvolver();
+        this.convolver.buffer = this.createDarkVelvetReverbIR(0.78);
+
+        this.dryBus = ctx.createGain();
+        this.dryBus.gain.value = 0.84;
+
+        this.wetGain = ctx.createGain();
+        this.wetGain.gain.value = 0.22;
 
         this.masterGainNode = ctx.createGain();
         this.analyser = ctx.createAnalyser();
@@ -1867,7 +1850,14 @@
         this.hpFilter.connect(this.warmBodyEq);
         this.warmBodyEq.connect(this.harshCutEq);
         this.harshCutEq.connect(this.silkLowpass);
-        this.silkLowpass.connect(this.masterGainNode);
+        this.silkLowpass.connect(this.silkLowpass2);
+
+        this.silkLowpass2.connect(this.dryBus);
+        this.silkLowpass2.connect(this.convolver);
+        this.convolver.connect(this.wetGain);
+
+        this.dryBus.connect(this.masterGainNode);
+        this.wetGain.connect(this.masterGainNode);
         this.masterGainNode.connect(this.analyser);
         this.analyser.connect(ctx.destination);
 
@@ -1879,10 +1869,16 @@
         const phone = state.speakerBoost;
         const isCrisp = state.soundVibe === 'crisp';
 
-        this.hpFilter.frequency.value = phone ? 120 : 75;
-        this.warmBodyEq.gain.value = phone ? 2.4 : 1.0;
-        this.harshCutEq.gain.value = isCrisp ? -2.2 : -5.0;
+        this.hpFilter.frequency.value = phone ? 110 : 70;
+        this.warmBodyEq.gain.value = phone ? 2.2 : 1.2;
+        this.harshCutEq.gain.value = isCrisp ? -4.0 : -6.5;
         this.silkLowpass.frequency.value = state.silkCutoffHz;
+        if (this.silkLowpass2) {
+          this.silkLowpass2.frequency.value = Math.min(4800, state.silkCutoffHz * 1.18);
+        }
+        if (this.wetGain) {
+          this.wetGain.gain.value = isCrisp ? 0.14 : 0.24;
+        }
 
         let sleepFadeFactor = 1.0;
         if (state.sleepTimerTotalSec > 0 && state.sleepTimerRemainSec >= 0) {
@@ -1890,11 +1886,11 @@
           sleepFadeFactor = Math.pow(Math.max(0, ratio), 0.75);
         }
 
-        const targetGain = state.muted ? 0.0 : state.masterGain * (phone ? 1.05 : 0.90) * sleepFadeFactor;
-        this.masterGainNode.gain.setTargetAtTime(targetGain, this.ctx.currentTime, 0.06);
+        const targetGain = state.muted ? 0.0 : state.masterGain * (phone ? 0.82 : 0.72) * sleepFadeFactor;
+        this.masterGainNode.gain.setTargetAtTime(targetGain, this.ctx.currentTime, 0.08);
 
         if (this.rainGain) {
-          const rGain = state.muted ? 0.0 : (state.rainLevel * 0.18 * sleepFadeFactor);
+          const rGain = state.muted ? 0.0 : (state.rainLevel * 0.16 * sleepFadeFactor);
           this.rainGain.gain.setTargetAtTime(rGain, this.ctx.currentTime, 0.15);
         }
       }
@@ -2019,112 +2015,110 @@
         if (state.topping === 'none' && state.coatStyle !== 'sugar' && state.activeToy !== 'gumdrop') return;
         if (!this.ensureReady()) return;
         const now = performance.now();
-        if (now - this.lastSugarRubMs < 85) return;
+        if (now - this.lastSugarRubMs < 110) return;
         this.lastSugarRubMs = now;
 
         const buf = this.pickReal('drag');
-        const cutoff = state.soundVibe === 'crisp' ? 4800 : 2200;
-        this.playFoleyBuffer(buf, 0.32, 1.05 + Math.random() * 0.22, panX, cutoff);
+        const cutoff = state.soundVibe === 'crisp' ? 3200 : 1850;
+        this.playFoleyBuffer(buf, 0.22, 0.78 + Math.random() * 0.14, panX, cutoff);
       }
 
       triggerGentleTap(panX = 0) {
         if (!this.ensureReady()) return;
         const now = performance.now();
-        if (now - this.lastTriggerMs < 60) return;
+        if (now - this.lastTriggerMs < 70) return;
         this.lastTriggerMs = now;
 
         const coat = COATS[state.coatStyle] || COATS.paraffin;
         const buf = this.customPools.tap || this.pickReal('tap');
-        const jitter = 0.94 + Math.random() * 0.16;
-        const cutoff = state.soundVibe === 'crisp' ? 4600 : 2200;
-        this.playFoleyBuffer(buf, 0.58, coat.pitchMul * jitter, panX, cutoff);
-        this.maybePlayLullabyNote(panX, 0.18);
+        const jitter = 0.76 + Math.random() * 0.12;
+        const cutoff = state.soundVibe === 'crisp' ? 3100 : 1850;
+        this.playFoleyBuffer(buf, 0.38, coat.pitchMul * jitter, panX, cutoff);
+        this.maybePlayLullabyNote(panX, 0.15);
       }
 
-      triggerShellCrack(intensity = 0.85, panX = 0) {
+      triggerShellCrack(intensity = 0.80, panX = 0) {
         if (!this.ensureReady()) return;
         const now = performance.now();
-        if (now - this.lastTriggerMs < 75) return;
+        if (now - this.lastTriggerMs < 85) return;
         this.lastTriggerMs = now;
 
         const coat = COATS[state.coatStyle] || COATS.paraffin;
         const isGlaze = state.coatStyle === 'sugar' || state.coatStyle === 'nailpolish';
         const mainBuf = this.customPools.crack || this.pickReal(isGlaze && this.realPools.glaze.length > 0 ? 'glaze' : 'crack');
-        const rate = coat.pitchMul * (0.92 + Math.random() * 0.16);
-        const cutoff = state.soundVibe === 'crisp' ? 5200 : 2300;
+        const rate = coat.pitchMul * (0.76 + Math.random() * 0.14);
+        const cutoff = state.soundVibe === 'crisp' ? 3500 : 1950;
 
-        this.playFoleyBuffer(mainBuf, 0.68 * intensity, rate, panX, cutoff);
+        this.playFoleyBuffer(mainBuf, 0.44 * intensity, rate, panX, cutoff);
 
-        // Layer soft real snow/starch crunch 24ms underneath for rich physical shell body
         if (!this.customPools.crack && this.realPools.soap.length > 0) {
           const subCrunch = this.realPools.soap[this.rrIndex % this.realPools.soap.length];
           setTimeout(() => {
             if (!state.muted) {
-              this.playFoleyBuffer(subCrunch, 0.36 * intensity, coat.pitchMul * 1.06, panX, 3400);
+              this.playFoleyBuffer(subCrunch, 0.24 * intensity, coat.pitchMul * 0.82, panX, 2200);
             }
-          }, 24);
+          }, 28);
         }
-        this.maybePlayLullabyNote(panX, 0.20);
+        this.maybePlayLullabyNote(panX, 0.16);
       }
 
-      triggerCoreSquish(channel = 'gummy', intensity = 0.82, panX = 0) {
+      triggerCoreSquish(channel = 'gummy', intensity = 0.78, panX = 0) {
         if (!this.ensureReady()) return;
         const now = performance.now();
-        if (now - this.lastTriggerMs < 78) return;
+        if (now - this.lastTriggerMs < 85) return;
         this.lastTriggerMs = now;
 
         if (this.customPools[channel]) {
-          this.playFoleyBuffer(this.customPools[channel], 0.72 * intensity, 0.94 + Math.random() * 0.12, panX, 5400);
+          this.playFoleyBuffer(this.customPools[channel], 0.55 * intensity, 0.92 + Math.random() * 0.10, panX, 3800);
           return;
         }
 
         const isCrisp = state.soundVibe === 'crisp';
-        const cutoff = isCrisp ? 5000 : (state.soundVibe === 'dewdrop' ? 4600 : 2200);
+        const cutoff = isCrisp ? 3400 : (state.soundVibe === 'dewdrop' ? 2800 : 1900);
 
         if (state.soundVibe === 'dewdrop' && this.realPools.dew.length > 0) {
           const dBuf = this.pickReal('dew');
-          this.playFoleyBuffer(dBuf, 0.56 * intensity, 0.95 + Math.random() * 0.18, panX, cutoff);
-          this.maybePlayLullabyNote(panX, 0.18);
+          this.playFoleyBuffer(dBuf, 0.38 * intensity, 0.78 + Math.random() * 0.14, panX, cutoff);
+          this.maybePlayLullabyNote(panX, 0.15);
           return;
         }
 
         if (channel === 'gummy' || state.topping === 'sugar' || state.topping === 'ice') {
-          // Real granular sugar-sand crunch + soft cloth cushion underneath!
+          // Whisper-gentle slow-pitched granular sugar brush + warm velvet cloth cushion!
           const crunchBuf = this.pickReal('gummy');
-          this.playFoleyBuffer(crunchBuf, 0.62 * intensity, 1.08 + Math.random() * 0.18, panX, cutoff);
+          this.playFoleyBuffer(crunchBuf, 0.40 * intensity, 0.80 + Math.random() * 0.14, panX, cutoff);
           if (this.realPools.juicy.length > 0) {
             const plush = this.realPools.juicy[this.rrIndex % this.realPools.juicy.length];
-            this.playFoleyBuffer(plush, 0.28 * intensity, 0.92, panX, 1800);
+            this.playFoleyBuffer(plush, 0.26 * intensity, 0.78, panX, 1500);
           }
-          this.maybePlayLullabyNote(panX, 0.18);
+          this.maybePlayLullabyNote(panX, 0.15);
           return;
         }
 
         if (channel === 'soap') {
-          // Pure real recorded cornstarch/snow crunch!
           const soapBuf = this.pickReal('soap');
-          this.playFoleyBuffer(soapBuf, 0.72 * intensity, 0.90 + Math.random() * 0.18, panX, isCrisp ? 4400 : 2200);
-          this.maybePlayLullabyNote(panX, 0.18);
+          this.playFoleyBuffer(soapBuf, 0.46 * intensity, 0.76 + Math.random() * 0.14, panX, isCrisp ? 3100 : 1850);
+          this.maybePlayLullabyNote(panX, 0.15);
           return;
         }
 
         if (channel === 'sticky') {
           const stBuf = this.pickReal('sticky');
-          this.playFoleyBuffer(stBuf, 0.56 * intensity, 0.94 + Math.random() * 0.16, panX, cutoff);
-          this.maybePlayLullabyNote(panX, 0.18);
+          this.playFoleyBuffer(stBuf, 0.38 * intensity, 0.80 + Math.random() * 0.12, panX, cutoff);
+          this.maybePlayLullabyNote(panX, 0.15);
           return;
         }
 
         const softBuf = this.pickReal(this.realPools[channel] && this.realPools[channel].length > 0 ? channel : 'juicy');
-        this.playFoleyBuffer(softBuf, 0.60 * intensity, 0.88 + Math.random() * 0.18, panX, 2800);
-        this.maybePlayLullabyNote(panX, 0.18);
+        this.playFoleyBuffer(softBuf, 0.42 * intensity, 0.76 + Math.random() * 0.14, panX, 2000);
+        this.maybePlayLullabyNote(panX, 0.15);
       }
 
       triggerStickyRelease(stickiness = 0.7, panX = 0) {
         if (!this.ensureReady() || stickiness < 0.2) return;
         const buf = this.customPools.sticky || this.pickReal('sticky');
-        const cutoff = state.soundVibe === 'crisp' ? 3800 : 2000;
-        this.playFoleyBuffer(buf, 0.24 + stickiness * 0.20, 1.04 + Math.random() * 0.16, panX, cutoff);
+        const cutoff = state.soundVibe === 'crisp' ? 2600 : 1700;
+        this.playFoleyBuffer(buf, 0.18 + stickiness * 0.14, 0.84 + Math.random() * 0.12, panX, cutoff);
       }
 
       async importUserAudio(slotKey, file) {
@@ -2273,10 +2267,10 @@
         const ectx = envCanvas.getContext('2d');
 
         const bg = ectx.createLinearGradient(0, 0, 0, 256);
-        bg.addColorStop(0, '#fffdf9');
-        bg.addColorStop(0.46, '#f4eee6');
-        bg.addColorStop(0.56, '#ded6cb');
-        bg.addColorStop(1, '#c7bdb0');
+        bg.addColorStop(0, '#3e304c');
+        bg.addColorStop(0.46, '#271e32');
+        bg.addColorStop(0.56, '#1a1322');
+        bg.addColorStop(1, '#100b16');
         ectx.fillStyle = bg;
         ectx.fillRect(0, 0, 512, 256);
 
@@ -2420,24 +2414,24 @@
       warmCandleLight.position.set(-2.2, 1.8, 3.8);
       scene.add(warmCandleLight);
 
-      // Sunlit Matte Alabaster Porcelain Pedestal (Default Daylight Studio)
-      const trayGeo = new THREE.CylinderGeometry(2.32, 2.46, 0.14, 64);
+      // High-Contrast Dark Matte Slate-Walnut Pedestal (Makes light dumplings, butter & sugar crystals pop!)
+      const trayGeo = new THREE.CylinderGeometry(2.28, 2.42, 0.14, 64);
       const trayMat = new THREE.MeshStandardMaterial({
-        color: 0xf2ede6,
-        roughness: 0.72,
-        metalness: 0.01
+        color: 0x2b2234,
+        roughness: 0.66,
+        metalness: 0.05
       });
       trayMesh = new THREE.Mesh(trayGeo, trayMat);
       trayMesh.position.y = -1.06;
       trayMesh.receiveShadow = true;
       scene.add(trayMesh);
 
-      const rimGeo = new THREE.TorusGeometry(2.14, 0.022, 16, 64);
+      const rimGeo = new THREE.TorusGeometry(2.10, 0.024, 16, 64);
       rimGeo.rotateX(Math.PI / 2);
       const rimMat = new THREE.MeshStandardMaterial({
-        color: 0xe0d8ce,
-        roughness: 0.55,
-        metalness: 0.04
+        color: 0x524262,
+        roughness: 0.48,
+        metalness: 0.10
       });
       trayRimMesh = new THREE.Mesh(rimGeo, rimMat);
       trayRimMesh.position.y = -0.985;
@@ -2496,14 +2490,20 @@
       if (!container || !renderer || !camera) return;
       const w = Math.max(200, container.clientWidth);
       const h = Math.max(200, container.clientHeight);
-      camera.aspect = w / h;
-      // Adaptive distance so 3-Stack Gumdrop & single toys fit mobile & desktop viewports generously
+      const aspect = w / h;
+      camera.aspect = aspect;
+
+      // Aspect-aware mobile camera distance: pulls camera back on portrait phones so toys & tray stay delicate (~42% width) and never crowd HUD!
       const isTrio = state.activeToy === 'gumdrop' && state.gummyVariant === 'trio';
-      if (w < 520) {
-        orbit.radius = isTrio ? 5.65 : 5.45;
+      if (w < 640) {
+        const baseMobileDist = isTrio ? 6.95 : 6.75;
+        orbit.radius = Math.min(9.8, baseMobileDist / Math.max(0.66, Math.min(1.0, aspect)));
+      } else if (w < 1024) {
+        orbit.radius = isTrio ? 6.05 : 5.85;
       } else {
-        orbit.radius = isTrio ? 5.15 : 4.95;
+        orbit.radius = isTrio ? 5.45 : 5.25;
       }
+      orbit.lookY = w < 640 ? 0.16 : -0.04;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     }
@@ -2525,7 +2525,7 @@
       camera.position.x = r * Math.sin(orbit.phi) * Math.sin(orbit.theta) + nx;
       camera.position.y = r * Math.cos(orbit.phi) + ny;
       camera.position.z = r * Math.sin(orbit.phi) * Math.cos(orbit.theta);
-      camera.lookAt(0, -0.06, 0);
+      camera.lookAt(0, orbit.lookY !== undefined ? orbit.lookY : -0.04, 0);
     }
 
     // =========================================================================
@@ -3075,7 +3075,7 @@
     }
 
     function buildActiveToy(toyId) {
-      const cfg = TOYS[toyId] || TOYS.gumdrop;
+      const cfg = TOYS[toyId] || TOYS.dumpling;
       state.activeToy = cfg.id;
 
       // Toggle Gumdrop Trio/Flavor switcher visibility
@@ -3820,22 +3820,22 @@
       const ctx = card.getContext('2d');
       const W = card.width, H = card.height;
 
-      // Sunlit Cream Editorial Polaroid Card with Tri-Color Gummy Accent Bar
+      // High-Contrast Dark Velvet Polaroid Card with Tri-Color Gummy Accent Bar
       const grad = ctx.createLinearGradient(0, 0, 0, H);
-      grad.addColorStop(0, '#faf7f2');
-      grad.addColorStop(1, '#ede5da');
+      grad.addColorStop(0, '#231c2b');
+      grad.addColorStop(1, '#110d17');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, W, H);
 
       const barGrad = ctx.createLinearGradient(0, 0, W, 0);
-      barGrad.addColorStop(0, '#d6424e');
-      barGrad.addColorStop(0.5, '#f4cb42');
-      barGrad.addColorStop(1, '#9eb846');
+      barGrad.addColorStop(0, '#e04856');
+      barGrad.addColorStop(0.5, '#f5cf4c');
+      barGrad.addColorStop(1, '#a6c24b');
       ctx.fillStyle = barGrad;
       ctx.fillRect(0, 0, W, 12);
 
-      ctx.fillStyle = '#f3eee7';
-      ctx.strokeStyle = 'rgba(36, 29, 27, 0.12)';
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+      ctx.strokeStyle = 'rgba(255, 236, 220, 0.16)';
       ctx.lineWidth = 2;
       ctx.fillRect(32, 36, W - 64, 504);
       ctx.strokeRect(32, 36, W - 64, 504);
@@ -3854,19 +3854,19 @@
       const coat = COATS[state.coatStyle] || COATS.none;
       const toppingLabel = state.topping === 'none' ? 'Clean Gel' : ('+ ' + state.topping.toUpperCase() + ' Crystals');
 
-      ctx.fillStyle = '#241d1b';
+      ctx.fillStyle = '#f8f3ee';
       ctx.font = 'bold 28px "Plus Jakarta Sans", sans-serif';
       ctx.fillText(`${cfg.emoji} ${cfg.name}`, 36, 590);
 
-      ctx.fillStyle = '#d6424e';
+      ctx.fillStyle = '#f5cf4c';
       ctx.font = 'bold 18px "Inter", sans-serif';
       ctx.fillText(`${coat.name} • ${toppingLabel}`, 36, 624);
 
-      ctx.fillStyle = '#6e6259';
+      ctx.fillStyle = '#b6a79e';
       ctx.font = '500 15px "Inter", sans-serif';
       ctx.fillText(`Squishes: ${state.cracksCount}  |  Play free on phone or desktop:`, 36, 662);
 
-      ctx.fillStyle = '#241d1b';
+      ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 18px "Plus Jakarta Sans", sans-serif';
       ctx.fillText('crunchysquishyguide.com', 36, 692);
     }
@@ -4023,7 +4023,7 @@
         left.innerHTML = `
           <div class="flex items-center gap-2 flex-wrap">
             <span class="text-xs font-bold">${ch.title}</span>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold" style="background: var(--gummy-yellow-soft); color: var(--gummy-yellow-deep);">${badgeText}</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold" style="background: var(--gummy-yellow-soft); color: var(--gummy-yellow);">${badgeText}</span>
           </div>
           <div class="text-[11px] mt-0.5" style="color: var(--text-secondary);">${ch.desc}</div>
         `;
@@ -4270,7 +4270,7 @@
           document.querySelectorAll('[data-vibe]').forEach((b) => b.classList.remove('active'));
           btn.classList.add('active');
 
-          state.silkCutoffHz = state.soundVibe === 'crisp' ? 5000 : (state.soundVibe === 'dewdrop' ? 4600 : 2200);
+          state.silkCutoffHz = state.soundVibe === 'crisp' ? 3500 : (state.soundVibe === 'dewdrop' ? 2800 : 1950);
           const cutoffSlider = document.getElementById('warmthCutoffSlider');
           const cutoffLabel = document.getElementById('warmthCutoffLabel');
           if (cutoffSlider && cutoffLabel) {
@@ -4461,19 +4461,19 @@
         showToast(state.muted ? 'Audio muted' : 'Audio unmuted');
       });
 
-      // Sunlit Candy Studio (Default) vs Candlelight Night Mode Toggle
+      // Dark Velvet Showcase (Default) vs Daylight Studio Toggle
       document.getElementById('themeBtn').addEventListener('click', () => {
-        state.nightTheme = !state.nightTheme;
-        document.body.classList.toggle('night-theme', state.nightTheme);
-        document.getElementById('brandLogoEmoji').textContent = state.nightTheme ? '🌙' : '🍬';
+        state.daylightTheme = !state.daylightTheme;
+        document.body.classList.toggle('daylight-theme', state.daylightTheme);
+        document.getElementById('brandLogoEmoji').textContent = state.daylightTheme ? '☀️' : '🥟';
         if (trayMesh && trayRimMesh) {
-          trayMesh.material.color.setHex(state.nightTheme ? 0x352938 : 0xf2ede6);
-          trayRimMesh.material.color.setHex(state.nightTheme ? 0x5d4863 : 0xe0d8ce);
+          trayMesh.material.color.setHex(state.daylightTheme ? 0xe8dfd3 : 0x2b2234);
+          trayRimMesh.material.color.setHex(state.daylightTheme ? 0xd2c6b8 : 0x524262);
         }
         const ic = document.getElementById('themeIcon');
-        ic.setAttribute('data-lucide', state.nightTheme ? 'sun' : 'moon');
+        ic.setAttribute('data-lucide', state.daylightTheme ? 'moon' : 'sun');
         if (window.lucide) window.lucide.createIcons();
-        showToast(state.nightTheme ? 'Candlelight Night Sleep Mode' : 'Sunlit Sugar Gummy Studio');
+        showToast(state.daylightTheme ? 'Daylight Studio Mode' : 'Dark Velvet Showcase (High Contrast)');
       });
 
       // Sound Lab Modal
